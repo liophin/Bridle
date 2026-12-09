@@ -17,7 +17,7 @@ COPY .editorconfig ./
 COPY apps/api/src apps/api/src
 RUN dotnet publish apps/api/src/Bridle.Api/Bridle.Api.csproj -c Release -o /app --no-restore
 
-FROM mcr.microsoft.com/dotnet/aspnet:10.0 AS runtime
+FROM mcr.microsoft.com/dotnet/aspnet:11.0 AS runtime
 WORKDIR /app
 
 # The commit this image was built from, reported by GET /version.
