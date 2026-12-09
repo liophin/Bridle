@@ -1,5 +1,6 @@
 using Bridle.Domain.Auditing;
 using Bridle.Domain.Identity;
+using Bridle.Domain.Notes;
 using Microsoft.EntityFrameworkCore;
 
 namespace Bridle.Application.Common.Interfaces;
@@ -14,6 +15,7 @@ public interface IApplicationDbContext
     DbSet<Role> Roles { get; }
     DbSet<RefreshToken> RefreshTokens { get; }
     DbSet<AuditEntry> AuditEntries { get; }
+    DbSet<Note> Notes { get; }
 
     DbSet<TEntity> Set<TEntity>()
         where TEntity : class;

@@ -3,6 +3,7 @@ using Bridle.Application.Common.Interfaces;
 using Bridle.Domain.Auditing;
 using Bridle.Domain.Common;
 using Bridle.Domain.Identity;
+using Bridle.Domain.Notes;
 using Microsoft.EntityFrameworkCore;
 
 namespace Bridle.Infrastructure.Persistence;
@@ -18,6 +19,7 @@ public sealed class AppDbContext(DbContextOptions<AppDbContext> options) : DbCon
     public DbSet<Role> Roles => Set<Role>();
     public DbSet<RefreshToken> RefreshTokens => Set<RefreshToken>();
     public DbSet<AuditEntry> AuditEntries => Set<AuditEntry>();
+    public DbSet<Note> Notes => Set<Note>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {

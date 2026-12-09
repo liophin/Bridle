@@ -80,6 +80,26 @@ public sealed class ApiFactory : WebApplicationFactory<Program>, IAsyncLifetime
         await scope.ServiceProvider.GetRequiredService<DatabaseInitializer>().SeedAsync();
     }
 
+    /// <summary>Creates a user whose role holds exactly <paramref name="permissions"/>, for authorization tests.</summary>
+    public async Task CreateUserAsync(string email, string password, params string[] permissions)
+    {
+        await using var scope = Services.CreateAsyncScope();
+        var dbContext = scope.ServiceProvider.GetRequiredService<AppDbContext>();
+        var hasher = scope.ServiceProvider.GetRequiredService<Bridle.Application.Common.Interfaces.IPasswordHasher>();
+        var role = Bridle.Domain.Identity.Role.Create($"role-{Guid.NewGuid():N}", permissions);
+        dbContext.Roles.Add(role);
+        dbContext.Users.Add(Bridle.Domain.Identity.User.Create(email, email, hasher.Hash(password), role.Id));
+        await dbContext.SaveChangesAsync();
+    }
+
+    /// <summary>Runs <paramref name="query"/> against the database directly, bypassing the API.</summary>
+    public async Task<T> QueryAsync<T>(Func<AppDbContext, Task<T>> query)
+    {
+        ArgumentNullException.ThrowIfNull(query);
+        await using var scope = Services.CreateAsyncScope();
+        return await query(scope.ServiceProvider.GetRequiredService<AppDbContext>());
+    }
+
     protected override void ConfigureWebHost(IWebHostBuilder builder)
     {
         builder.UseEnvironment("Testing");
