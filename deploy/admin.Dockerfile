@@ -2,7 +2,7 @@
 # The admin panel: a static build served by nginx, which also proxies /api to the API container.
 # Build from the repository root: docker build -f deploy/admin.Dockerfile .
 
-FROM node:24-alpine AS build
+FROM node:25-alpine AS build
 WORKDIR /repo
 RUN corepack enable
 
