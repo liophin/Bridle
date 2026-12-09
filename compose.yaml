@@ -1,3 +1,4 @@
-# Lets `docker compose up` run from the repository root. The stack itself is defined in deploy/docker-compose.yml.
+# Lets `docker compose up` run from the repository root. The stack itself is defined in deploy/docker-compose.yml,
+# and its settings are read from deploy/.env (see deploy/.env.example).
 include:
   - deploy/docker-compose.yml

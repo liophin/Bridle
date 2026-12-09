@@ -5,7 +5,7 @@ workflows use the `GITHUB_TOKEN` GitHub provides.
 
 | Workflow | Runs on | What it does |
 | -------- | ------- | ------------ |
-| `ci.yml` | push to `main`, every pull request, manual | `api`: format check, build (warnings are errors), all tests with Testcontainers PostgreSQL. `web`: lint, typecheck, test, build, Prettier, hook tests. `contract`: the generated client matches the API. `e2e`: builds both images, starts the Compose stack, runs Playwright. `images`: on `main` only, pushes both images to GHCR |
+| `ci.yml` | push to `main`, every pull request, manual | `api`: format check, build (warnings are errors), all tests with Testcontainers PostgreSQL. `web`: lint, typecheck, test, build, Prettier, hook tests. `contract`: the generated client matches the API. `e2e`: builds both images, starts the Compose stack, runs Playwright. `images`: on `main`, pushes both images to GHCR when `BRIDLE_PUBLISH_IMAGES` is `true` |
 | `security.yml` | push to `main`, pull requests, weekly, manual | gitleaks over the whole git history |
 | `cleanup.yml` | a pull request closes, weekly, manual | deletes that pull request's caches; keeps the newest 20 versions of each image |
 | `template.yml` | the template repository only | packs the template, generates a project, builds and tests it (not copied into generated projects) |
@@ -22,7 +22,8 @@ Then:
 1. **Workflow permissions** (Settings → Actions → General): "Read repository contents and packages permissions" is
    enough; the `images` and `cleanup` jobs ask for `packages: write` themselves.
 2. **Push to `main`** or open a pull request. `ci` and `security` start on their own.
-3. **Images** appear under the repository's Packages as `ghcr.io/<owner>/<name>-api` and `<name>-admin`, tagged
+3. **Images** are published only when the repository variable `BRIDLE_PUBLISH_IMAGES` is `true` (Settings →
+   Secrets and variables → Actions → Variables). They then appear under the repository's Packages as `ghcr.io/<owner>/<name>-api` and `<name>-admin`, tagged
    with the commit SHA and `latest`. They are private by default; change the visibility in each package's settings
    if a server should pull them without logging in.
 4. **Branch protection** (Settings → Branches): require `api`, `web`, `contract` and `gitleaks` before merging.

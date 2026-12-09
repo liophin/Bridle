@@ -154,7 +154,8 @@ jobs:
 
   images:
     name: publish images
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    # Opt-in: set the repository variable BRIDLE_PUBLISH_IMAGES to true to push images to GHCR from main.
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && vars.BRIDLE_PUBLISH_IMAGES == 'true'
     needs: [contract, e2e]
     runs-on: ${{ fromJSON(vars.BRIDLE_RUNNER || '"ubuntu-latest"') }}
     permissions:

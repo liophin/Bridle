@@ -1,13 +1,16 @@
 # Bridle
 
+[![ci](https://github.com/liophin/Bridle/actions/workflows/ci.yml/badge.svg)](https://github.com/liophin/Bridle/actions/workflows/ci.yml)
+[![security](https://github.com/liophin/Bridle/actions/workflows/security.yml/badge.svg)](https://github.com/liophin/Bridle/actions/workflows/security.yml)
+[![license: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+
 **Reins for AI-built .NET apps.**
 
 Bridle is a production-ready .NET 10 + React starter designed for coding agents like Claude Code and Codex. The
 code is laid out so an agent can follow its patterns, the rules are written down where agents read them, and
 hooks stop the mistakes agents tend to make.
 
-<!-- Demo GIF: record signing in, creating a note and running /feature, save it as docs/assets/demo.gif, then
-     replace this comment with: ![Bridle in action](docs/assets/demo.gif) -->
+![Signing in, writing a note and searching in the Bridle admin panel](docs/assets/demo.gif)
 
 ## Why it is AI-ready
 
@@ -33,20 +36,27 @@ accident. Bridle gives them both:
 You need Docker and the .NET 10 SDK.
 
 ```bash
-dotnet new install Bridle.Templates
+git clone https://github.com/liophin/Bridle
+dotnet new install ./Bridle
 dotnet new bridle -n Acme
 cd Acme
 docker compose up --build
 ```
 
 Open http://localhost:8080 and sign in as `admin@example.com` / `ChangeMe123!` (the development defaults in
-`.env.example`; change them before the stack leaves your machine).
+`deploy/.env.example`; change them before the stack leaves your machine).
 
 `dotnet new bridle -n Acme` renames everything: namespaces, projects, npm packages, Docker images, cookies and
 environment variables. If you created your repository with GitHub's **Use this template** instead, run
-`node scripts/rename.mjs Acme` once.
+`node scripts/rename.mjs Acme` once (this needs Node).
+
+A NuGet package (`dotnet new install Bridle.Templates`) is planned; until it is published, install from the clone
+as above. The Docker path is the newest part of the template: if `docker compose up` fails for you, please open an
+issue with the output. [docs/guide/docker.md](docs/guide/docker.md) covers the stack and common problems.
 
 ### Working on the code
+
+You also need Node 24 or later and pnpm (`corepack enable` installs the version the repository pins).
 
 ```bash
 pnpm install
@@ -55,7 +65,7 @@ dotnet run --project apps/api/src/Bridle.Api   # API on :5080; migrates and seed
 pnpm dev                                        # admin on :5173, proxies /api to the API
 ```
 
-`appsettings.Development.json` points at that PostgreSQL with the same development values as `.env.example`; set
+`appsettings.Development.json` points at that PostgreSQL with the same development values as `deploy/.env.example`; set
 `ConnectionStrings:Redis` to `localhost:6379` there to use Redis as the shared cache layer too.
 Every other environment takes its settings from environment variables (`ConnectionStrings__Database`,
 `Jwt__SigningKey`, `Bootstrap__AdminEmail`, ...); the API refuses to start without a signing key.
@@ -139,14 +149,15 @@ Playwright, and publishes images to GHCR from `main`. `security.yml` runs gitlea
 `BRIDLE_RUNNER` to a label list such as `["self-hosted","linux"]`. How to turn it on, run it on your own
 machines, keep the minutes down and deploy the images: [docs/guide/ci-cd.md](docs/guide/ci-cd.md).
 
-Actions is turned off in this template repository itself; projects created from it start with it on.
+In this repository `ci` and `security` run on every push; image publishing is off (it needs the
+`BRIDLE_PUBLISH_IMAGES` variable, see the guide).
 
 ## Documentation
 
 - [Architecture](docs/architecture.md)
 - [First steps and trimming](docs/guide/first-steps.md) · [Adding a feature](docs/guide/adding-a-feature.md) · [Removing the Notes example](docs/guide/removing-notes.md)
 - [Rules](docs/guide/rules.md) · [AI boundaries](docs/guide/ai-boundaries.md) · [Working safely](docs/guide/ai-safety.md)
-- [CI/CD](docs/guide/ci-cd.md) · [Migrations](docs/guide/migration-safety.md) · [MCP servers](docs/guide/mcp.md)
+- [Docker](docs/guide/docker.md) · [CI/CD](docs/guide/ci-cd.md) · [Migrations](docs/guide/migration-safety.md) · [MCP servers](docs/guide/mcp.md)
 - [Decisions](docs/adr/)
 - [Contributing](CONTRIBUTING.md)
 

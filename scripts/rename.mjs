@@ -47,6 +47,7 @@ const templateOnly = [
   '.template.config/',
   'templates/',
   '.github/workflows/template.yml',
+  'docs/assets/',
   'scripts/rename.mjs',
 ];
 const binary = /\.(png|jpe?g|gif|ico|woff2?|ttf|nupkg|zip)$/i;

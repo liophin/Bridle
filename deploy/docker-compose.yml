@@ -4,7 +4,7 @@
 #   open http://localhost:8080       sign in with BOOTSTRAP_ADMIN_EMAIL / BOOTSTRAP_ADMIN_PASSWORD
 #
 # Only the admin panel is published. The API is reached through it at /api; the database and Redis are not
-# reachable from the host at all. Every default below is a development value; see .env.example at the repository root.
+# reachable from the host at all. Every default below is a development value; see deploy/.env.example.
 
 name: bridle
 

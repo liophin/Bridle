@@ -4,11 +4,12 @@
 
 - [ ] **Rename** (only if you used GitHub's "Use this template"): `node scripts/rename.mjs Acme`, then commit.
       `dotnet new bridle -n Acme` already did this.
-- [ ] **Secrets.** Copy `.env.example` to `.env` and replace every value. Generate the signing key with
+- [ ] **Secrets.** Copy `deploy/.env.example` to `deploy/.env` and replace every value. Generate the signing key with
       `openssl rand -base64 48`. The development values in `appsettings.Development.json` are for your machine only.
 - [ ] **Run it:** `docker compose up --build`, sign in, create a note. If that works, the whole chain works.
 - [ ] **CI.** Push to GitHub. To use your own runners, set the repository variable `BRIDLE_RUNNER` (for example
-      `["self-hosted","linux"]`). Images go to `ghcr.io/<owner>/bridle-api` and `bridle-admin`. Details: [ci-cd.md](ci-cd.md).
+      `["self-hosted","linux"]`). Set `BRIDLE_PUBLISH_IMAGES=true` to publish images to `ghcr.io/<owner>/bridle-api` and `bridle-admin`.
+      Details: [ci-cd.md](ci-cd.md). Docker: [docker.md](docker.md).
 - [ ] **Agents.** Read `AGENTS.md`. Add anything specific to your product to `docs/guide/rules.md`.
 - [ ] **First feature:** `/feature <what it is>`, or follow `docs/guide/adding-a-feature.md`.
 - [ ] **Remove Notes** once your feature exists: `/remove-notes <Feature>` or `docs/guide/removing-notes.md`.

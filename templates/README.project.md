@@ -9,11 +9,11 @@ docker compose up --build
 ```
 
 Open http://localhost:8080 and sign in as `admin@example.com` / `ChangeMe123!`. These are the development values
-from `.env.example`: copy it to `.env` and change them before the stack runs anywhere but your machine.
+from `deploy/.env.example`: copy it to `deploy/.env` and change them before the stack runs anywhere but your machine.
 
 ## Develop
 
-You need the .NET 10 SDK, Node 24 with pnpm (`corepack enable`) and Docker.
+You need the .NET 10 SDK, Node 24+ with pnpm (`corepack enable`) and Docker.
 
 ```bash
 pnpm install
@@ -43,5 +43,5 @@ and [docs/guide/adding-a-feature.md](docs/guide/adding-a-feature.md) explains th
 
 - [Architecture](docs/architecture.md)
 - [Rules](docs/guide/rules.md), [AI boundaries](docs/guide/ai-boundaries.md), [Working safely](docs/guide/ai-safety.md)
-- [CI/CD](docs/guide/ci-cd.md), [Migrations](docs/guide/migration-safety.md), [MCP servers](docs/guide/mcp.md)
+- [Docker](docs/guide/docker.md), [CI/CD](docs/guide/ci-cd.md), [Migrations](docs/guide/migration-safety.md), [MCP servers](docs/guide/mcp.md)
 - [Decisions](docs/adr/)
