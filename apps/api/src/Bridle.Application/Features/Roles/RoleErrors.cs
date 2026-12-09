@@ -11,5 +11,9 @@ public static class RoleErrors
     public static readonly Error SystemRole =
         Error.Conflict("roles.system_role", "The Administrator role always holds every permission and cannot be changed.");
 
+    public static readonly Error ExceedsCaller = Error.Forbidden(
+        "roles.exceeds_caller",
+        "You can only grant, or edit roles with, permissions you hold yourself.");
+
     public static readonly Error InUse = Error.Conflict("roles.in_use", "Move the users of this role to another role first.");
 }

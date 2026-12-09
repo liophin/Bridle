@@ -7,7 +7,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace Bridle.Application.Features.Roles.Commands.UpdateRole;
 
-public sealed class UpdateRoleCommandHandler(IApplicationDbContext dbContext, UserSessions sessions)
+public sealed class UpdateRoleCommandHandler(IApplicationDbContext dbContext, UserSessions sessions, ICurrentUser currentUser)
     : IRequestHandler<UpdateRoleCommand, Result<RoleDto>>
 {
     public async Task<Result<RoleDto>> Handle(UpdateRoleCommand request, CancellationToken cancellationToken)
@@ -21,6 +21,12 @@ public sealed class UpdateRoleCommandHandler(IApplicationDbContext dbContext, Us
         if (role.Name == SystemRoles.Administrator)
         {
             return RoleErrors.SystemRole;
+        }
+
+        // Both the role as it is and as it would be: editing a role above you would let you strip or reshape it.
+        if (!currentUser.Covers(role.Permissions) || !currentUser.Covers(request.Permissions))
+        {
+            return RoleErrors.ExceedsCaller;
         }
 
         var name = request.Name.Trim();

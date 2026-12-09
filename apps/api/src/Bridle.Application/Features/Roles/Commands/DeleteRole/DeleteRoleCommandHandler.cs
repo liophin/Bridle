@@ -6,7 +6,8 @@ using Microsoft.EntityFrameworkCore;
 
 namespace Bridle.Application.Features.Roles.Commands.DeleteRole;
 
-public sealed class DeleteRoleCommandHandler(IApplicationDbContext dbContext) : IRequestHandler<DeleteRoleCommand, Result<Unit>>
+public sealed class DeleteRoleCommandHandler(IApplicationDbContext dbContext, ICurrentUser currentUser)
+    : IRequestHandler<DeleteRoleCommand, Result<Unit>>
 {
     public async Task<Result<Unit>> Handle(DeleteRoleCommand request, CancellationToken cancellationToken)
     {
@@ -19,6 +20,11 @@ public sealed class DeleteRoleCommandHandler(IApplicationDbContext dbContext) : 
         if (role.Name == SystemRoles.Administrator)
         {
             return RoleErrors.SystemRole;
+        }
+
+        if (!currentUser.Covers(role.Permissions))
+        {
+            return RoleErrors.ExceedsCaller;
         }
 
         // Inactive and deleted users still reference the role.

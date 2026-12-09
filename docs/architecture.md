@@ -88,6 +88,9 @@ envelope, so a client handles exactly one error shape.
   password, or deactivating a user rotates the security stamp and clears its cache entry, so the change applies
   on the next request. Deactivation and password changes also revoke refresh tokens. The last active
   administrator cannot be deactivated or moved to another role.
+- **No escalation:** `users.write` and `roles.write` only reach as far as the caller's own permissions. A caller
+  cannot assign or build a role with a permission they lack, and cannot manage a user or role that outranks them
+  (`users.role_exceeds_caller`, `users.outranks_caller`, `roles.exceeds_caller`, all 403).
 - **Client:** one refresh at a time per tab and a `localStorage` lock across tabs, so rotation never races; a 401
   triggers the refresh and one retry.
 

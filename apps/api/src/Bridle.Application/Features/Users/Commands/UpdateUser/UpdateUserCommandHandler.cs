@@ -1,3 +1,4 @@
+using Bridle.Application.Common.Authorization;
 using Bridle.Application.Common.Interfaces;
 using Bridle.Application.Common.Models;
 using Bridle.Application.Features.Auth;
@@ -6,20 +7,36 @@ using Microsoft.EntityFrameworkCore;
 
 namespace Bridle.Application.Features.Users.Commands.UpdateUser;
 
-public sealed class UpdateUserCommandHandler(IApplicationDbContext dbContext, UserSessions sessions)
+public sealed class UpdateUserCommandHandler(IApplicationDbContext dbContext, UserSessions sessions, ICurrentUser currentUser)
     : IRequestHandler<UpdateUserCommand, Result<UserDto>>
 {
     public async Task<Result<UserDto>> Handle(UpdateUserCommand request, CancellationToken cancellationToken)
     {
-        var user = await dbContext.Users.FirstOrDefaultAsync(candidate => candidate.Id == request.Id, cancellationToken);
+        var user = await dbContext.Users
+            .Include(candidate => candidate.Role)
+            .FirstOrDefaultAsync(candidate => candidate.Id == request.Id, cancellationToken);
         if (user is null)
         {
             return UserErrors.NotFound;
         }
 
-        if (!await dbContext.Roles.AnyAsync(role => role.Id == request.RoleId, cancellationToken))
+        if (!currentUser.Covers(user.Role?.Permissions ?? []))
+        {
+            return UserErrors.OutranksCaller;
+        }
+
+        var rolePermissions = await dbContext.Roles
+            .Where(role => role.Id == request.RoleId)
+            .Select(role => role.Permissions)
+            .FirstOrDefaultAsync(cancellationToken);
+        if (rolePermissions is null)
         {
             return UserErrors.RoleNotFound;
+        }
+
+        if (!currentUser.Covers(rolePermissions))
+        {
+            return UserErrors.RoleExceedsCaller;
         }
 
         var roleChanges = user.RoleId != request.RoleId;

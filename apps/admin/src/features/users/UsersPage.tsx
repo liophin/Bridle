@@ -2,7 +2,7 @@ import type { UserDto } from '@bridle/api-client';
 import { useQuery } from '@tanstack/react-query';
 import { ChevronLeft, ChevronRight, Pencil, Plus, Power, Search } from 'lucide-react';
 import { useEffect, useState } from 'react';
-import { useCan } from '@/auth/use-can';
+import { useCan, useCovers } from '@/auth/use-can';
 import { Button } from '@/components/ui/button';
 import { Dialog } from '@/components/ui/dialog';
 import { Input } from '@/components/ui/input';
@@ -12,6 +12,7 @@ import { apiClient } from '@/lib/api';
 import { cn } from '@/lib/cn';
 import { formatDateTime, formatRelative } from '@/lib/format';
 import { errorMessage } from '@/lib/messages';
+import { rolesQuery } from '@/features/roles/roles-api';
 import { UserDialog } from './UserDialog';
 import { useSetUserActive, usersListQuery } from './users-api';
 import { useUsersParams, type UserStatus, type UsersSort } from './users-params';
@@ -34,6 +35,7 @@ export default function UsersPage() {
   const [params, update] = useUsersParams();
   const users = useQuery(usersListQuery(params));
   const canWrite = useCan('users.write');
+  const covers = useCovers();
   const me = useSession(apiClient.session).user?.id;
   const [editing, setEditing] = useState<{ user: UserDto | null } | null>(null);
   const [toggling, setToggling] = useState<UserDto | null>(null);
@@ -46,6 +48,10 @@ export default function UsersPage() {
   }, [draft, params.search, update]);
 
   const page = users.data;
+  const roleList = useQuery(rolesQuery());
+  // A user whose role holds permissions the caller lacks is out of reach; the API would refuse anyway.
+  const manageable = (user: UserDto) =>
+    covers(roleList.data?.items.find((role) => role.id === user.roleId)?.permissions ?? []);
 
   return (
     <div className="mx-auto max-w-5xl">
@@ -149,8 +155,12 @@ export default function UsersPage() {
                 key={user.id}
                 user={user}
                 isMe={user.id === me}
-                onEdit={canWrite ? () => setEditing({ user }) : undefined}
-                onToggle={canWrite && user.id !== me ? () => setToggling(user) : undefined}
+                onEdit={canWrite && manageable(user) ? () => setEditing({ user }) : undefined}
+                onToggle={
+                  canWrite && user.id !== me && manageable(user)
+                    ? () => setToggling(user)
+                    : undefined
+                }
               />
             ))}
           </ul>

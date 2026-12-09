@@ -17,7 +17,7 @@ export interface UsersListParams {
 
 export const PAGE_SIZE = 20;
 
-/** List state lives in the URL, like every list (rule 28). */
+/** List state lives in the URL, like every list (rule 29). */
 export function parseUsersParams(search: URLSearchParams): UsersListParams {
   const page = Number(search.get('page'));
   const sort = search.get('sort');

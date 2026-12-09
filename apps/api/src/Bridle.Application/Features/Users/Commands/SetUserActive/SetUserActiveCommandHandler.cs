@@ -1,3 +1,4 @@
+using Bridle.Application.Common.Authorization;
 using Bridle.Application.Common.Interfaces;
 using Bridle.Application.Common.Models;
 using Bridle.Application.Features.Auth;
@@ -11,10 +12,17 @@ public sealed class SetUserActiveCommandHandler(IApplicationDbContext dbContext,
 {
     public async Task<Result<UserDto>> Handle(SetUserActiveCommand request, CancellationToken cancellationToken)
     {
-        var user = await dbContext.Users.FirstOrDefaultAsync(candidate => candidate.Id == request.Id, cancellationToken);
+        var user = await dbContext.Users
+            .Include(candidate => candidate.Role)
+            .FirstOrDefaultAsync(candidate => candidate.Id == request.Id, cancellationToken);
         if (user is null)
         {
             return UserErrors.NotFound;
+        }
+
+        if (!currentUser.Covers(user.Role?.Permissions ?? []))
+        {
+            return UserErrors.OutranksCaller;
         }
 
         if (request.IsActive)

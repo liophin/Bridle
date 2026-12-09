@@ -7,6 +7,7 @@ import { Button } from '@/components/ui/button';
 import { Dialog } from '@/components/ui/dialog';
 import { Field } from '@/components/ui/field';
 import { Input } from '@/components/ui/input';
+import { useCovers } from '@/auth/use-can';
 import { rolesQuery } from '@/features/roles/roles-api';
 import { errorMessage, fieldMessage } from '@/lib/messages';
 import { PASSWORD_MIN_LENGTH, userFormSchema, type UserFormValues } from './user-form';
@@ -43,6 +44,8 @@ const FIELDS = ['email', 'displayName', 'password', 'roleId'] as const;
 function UserForm({ user, onDone }: { user: UserDto | null; onDone: () => void }) {
   const creating = user === null;
   const roles = useQuery(rolesQuery());
+  const covers = useCovers();
+  const assignable = roles.data?.items.filter((role) => covers(role.permissions)) ?? [];
   const save = useSaveUser();
   const [failure, setFailure] = useState<string | null>(null);
   const form = useForm<UserFormValues>({
@@ -144,7 +147,7 @@ function UserForm({ user, onDone }: { user: UserDto | null; onDone: () => void }
             {...form.register('roleId')}
           >
             <option value="">{roles.isPending ? 'Loading roles…' : 'Choose a role'}</option>
-            {roles.data?.items.map((role) => (
+            {assignable.map((role) => (
               <option key={role.id} value={role.id}>
                 {role.name}
               </option>

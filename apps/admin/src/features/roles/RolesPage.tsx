@@ -2,7 +2,7 @@ import type { RoleDto } from '@bridle/api-client';
 import { useQuery } from '@tanstack/react-query';
 import { Lock, Pencil, Plus, Trash2 } from 'lucide-react';
 import { useState } from 'react';
-import { useCan } from '@/auth/use-can';
+import { useCan, useCovers } from '@/auth/use-can';
 import { Button } from '@/components/ui/button';
 import { Dialog } from '@/components/ui/dialog';
 import { Spinner } from '@/components/ui/spinner';
@@ -13,6 +13,7 @@ import { rolesQuery, useDeleteRole } from './roles-api';
 export default function RolesPage() {
   const roles = useQuery(rolesQuery());
   const canWrite = useCan('roles.write');
+  const covers = useCovers();
   const [editing, setEditing] = useState<{ role: RoleDto | null } | null>(null);
   const [deleting, setDeleting] = useState<RoleDto | null>(null);
   const items = roles.data?.items ?? [];
@@ -78,7 +79,7 @@ export default function RolesPage() {
                     </p>
                   ) : null}
                 </div>
-                {canWrite && !role.isSystem ? (
+                {canWrite && !role.isSystem && covers(role.permissions) ? (
                   <div className="flex shrink-0 items-start gap-1 sm:opacity-70 sm:transition-opacity sm:group-hover:opacity-100">
                     <button
                       type="button"

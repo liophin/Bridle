@@ -14,6 +14,10 @@ const errorMessages: Record<string, string> = {
   'users.not_found': 'This user no longer exists.',
   'users.duplicate_email': 'Another user already has this email address.',
   'users.role_not_found': 'The selected role no longer exists. Reload and choose another.',
+  'users.role_exceeds_caller': 'You can only assign a role whose permissions you hold yourself.',
+  'users.outranks_caller':
+    'This user has permissions you do not hold, so you cannot change their account.',
+  'roles.exceeds_caller': 'You can only grant, or edit roles with, permissions you hold yourself.',
   'users.cannot_deactivate_self': 'You cannot deactivate your own account.',
   'users.last_administrator':
     'This is the last active administrator. Make someone else an administrator first.',

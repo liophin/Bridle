@@ -6,6 +6,7 @@ import { Dialog } from '@/components/ui/dialog';
 import { Field } from '@/components/ui/field';
 import { Input } from '@/components/ui/input';
 import { Spinner } from '@/components/ui/spinner';
+import { useCovers } from '@/auth/use-can';
 import { errorMessage, fieldMessage } from '@/lib/messages';
 import { permissionArea, permissionsQuery, useSaveRole } from './roles-api';
 
@@ -34,6 +35,7 @@ export function RoleDialog({ open, onOpenChange, role }: RoleDialogProps) {
 function RoleForm({ role, onDone }: { role: RoleDto | null; onDone: () => void }) {
   const catalogue = useQuery(permissionsQuery());
   const save = useSaveRole();
+  const covers = useCovers();
   // Plain state: two inputs do not need a form library, and the server validates both.
   const [name, setName] = useState(role?.name ?? '');
   const [selected, setSelected] = useState<Set<string>>(() => new Set(role?.permissions ?? []));
@@ -122,8 +124,9 @@ function RoleForm({ role, onDone }: { role: RoleDto | null; onDone: () => void }
                     >
                       <input
                         type="checkbox"
-                        className="size-[18px] accent-accent"
+                        className="size-[18px] accent-accent disabled:opacity-40"
                         checked={selected.has(permission)}
+                        disabled={!covers([permission])}
                         onChange={() => toggle(permission)}
                       />
                       <span className="font-mono text-sm">{permission.slice(area.length + 1)}</span>

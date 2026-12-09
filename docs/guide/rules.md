@@ -47,27 +47,30 @@ quietly pick one.
 20. **Every endpoint declares its access:** one `[HasPermission]`, or `[Authorize]`, or an explicit
     `[AllowAnonymous]`. An architecture test fails otherwise.
 21. **The acting user comes from the token** (`ICurrentUser`), never from a route, query string or body.
-22. **Secrets live in the environment.** Committed files hold only obviously fake development values
+22. **Nobody grants more than they hold.** A caller may only assign a role, or build or edit one, whose
+    permissions are a subset of their own (`PrivilegeGuard.Covers`), and may not manage a user or a role that
+    holds permissions they lack. Any new feature that hands out access follows the same check.
+23. **Secrets live in the environment.** Committed files hold only obviously fake development values
     (`.env.example`). Never log tokens, passwords or personal data.
 
 ## API
 
-23. **Every response uses the envelope** `{ success, data, error }`, including errors from middleware.
-24. **No API versioning in URLs.** Evolve additively; a breaking change is a new endpoint and a migration path.
-25. **The OpenAPI document and the typed client are regenerated with the backend change** (`pnpm openapi`).
+24. **Every response uses the envelope** `{ success, data, error }`, including errors from middleware.
+25. **No API versioning in URLs.** Evolve additively; a breaking change is a new endpoint and a migration path.
+26. **The OpenAPI document and the typed client are regenerated with the backend change** (`pnpm openapi`).
     CI fails when they are stale.
 
 ## Frontend
 
-26. **Data access lives in the feature's `*-api.ts`** (query keys, query options, mutations). Components never
+27. **Data access lives in the feature's `*-api.ts`** (query keys, query options, mutations). Components never
     call the client directly and never copy server data into state.
-27. **Types come from the generated client.** No hand-written DTOs, no `any`, no TypeScript `enum`.
-28. **List state lives in the URL**, so a filtered page survives a reload and can be shared.
-29. **Design for 390 px first** and check 1440 px. Touch targets are at least 44 px; every control has an
+28. **Types come from the generated client.** No hand-written DTOs, no `any`, no TypeScript `enum`.
+29. **List state lives in the URL**, so a filtered page survives a reload and can be shared.
+30. **Design for 390 px first** and check 1440 px. Touch targets are at least 44 px; every control has an
     accessible name.
-30. **Tokens and colours come from `src/index.css`.** No hard-coded colours in components.
+31. **Tokens and colours come from `src/index.css`.** No hard-coded colours in components.
 
 ## Documentation
 
-31. **Docs describe the code as it is.** Update the guide in the same change that makes it stale.
-32. **A cross-cutting decision gets an ADR** in `docs/adr/` before it is implemented.
+32. **Docs describe the code as it is.** Update the guide in the same change that makes it stale.
+33. **A cross-cutting decision gets an ADR** in `docs/adr/` before it is implemented.
