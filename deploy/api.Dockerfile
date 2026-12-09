@@ -1,7 +1,7 @@
 # syntax=docker/dockerfile:1
 # The API image. Build from the repository root: docker build -f deploy/api.Dockerfile .
 
-FROM mcr.microsoft.com/dotnet/sdk:10.0 AS build
+FROM mcr.microsoft.com/dotnet/sdk:11.0 AS build
 WORKDIR /src
 
 # Restore first, from the project files only, so the layer is reused until a dependency changes.
