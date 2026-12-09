@@ -1,0 +1,13 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Bridle.Api/Bridle.Api.csproj" />
+    <Project Path="src/Bridle.Application/Bridle.Application.csproj" />
+    <Project Path="src/Bridle.Domain/Bridle.Domain.csproj" />
+    <Project Path="src/Bridle.Infrastructure/Bridle.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Bridle.ArchitectureTests/Bridle.ArchitectureTests.csproj" />
+    <Project Path="tests/Bridle.IntegrationTests/Bridle.IntegrationTests.csproj" />
+    <Project Path="tests/Bridle.UnitTests/Bridle.UnitTests.csproj" />
+  </Folder>
+</Solution>

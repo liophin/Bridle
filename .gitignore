@@ -1,0 +1,43 @@
+# .NET
+bin/
+obj/
+*.user
+*.suo
+.vs/
+TestResults/
+*.trx
+coverage*/
+
+# Node
+node_modules/
+dist/
+.turbo/
+*.tsbuildinfo
+coverage/
+playwright-report/
+test-results/
+.vite/
+
+# Environment and secrets: only the .example templates are tracked.
+.env
+.env.*
+!.env.example
+appsettings.Local.json
+*.pem
+*.pfx
+id_rsa*
+
+# Editors and OS
+.idea/
+.vscode/*
+!.vscode/extensions.json
+.DS_Store
+Thumbs.db
+
+# Tooling output
+.playwright-mcp/
+artifacts/
+*.nupkg
+.mcp.json
+.claude/settings.local.json
+.claude/scheduled_tasks.lock
