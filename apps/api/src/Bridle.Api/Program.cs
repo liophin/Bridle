@@ -1,3 +1,4 @@
+using System.Reflection;
 using Bridle.Api.Startup;
 using Bridle.Application;
 using Bridle.Infrastructure;
@@ -5,6 +6,17 @@ using Bridle.Infrastructure.Persistence;
 using Microsoft.Extensions.Options;
 
 var builder = WebApplication.CreateBuilder(args);
+
+// Build-time OpenAPI generation (scripts/openapi.mjs) starts this host with no configuration and no database. It only
+// reads endpoint metadata, so it gets a placeholder signing key and skips the database start-up below.
+var generatingOpenApiDocument = Assembly.GetEntryAssembly()?.GetName().Name == "GetDocument.Insider";
+if (generatingOpenApiDocument)
+{
+    builder.Configuration.AddInMemoryCollection(new Dictionary<string, string?>
+    {
+        ["Jwt:SigningKey"] = "openapi-document-generation-only-never-used-for-tokens"
+    });
+}
 
 builder.Services.AddApplication();
 builder.Services.AddInfrastructure(builder.Configuration);
@@ -30,8 +42,9 @@ if (args is ["migrate", ..])
     return;
 }
 
-await using (var scope = app.Services.CreateAsyncScope())
+if (!generatingOpenApiDocument)
 {
+    await using var scope = app.Services.CreateAsyncScope();
     var initializer = scope.ServiceProvider.GetRequiredService<DatabaseInitializer>();
     if (scope.ServiceProvider.GetRequiredService<IOptions<DatabaseOptions>>().Value.MigrateOnStartup)
     {

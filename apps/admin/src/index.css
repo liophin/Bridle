@@ -1,0 +1,50 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/instrument-sans';
+@import '@fontsource-variable/jetbrains-mono';
+
+/*
+ * Design tokens. Warm paper and ink with a cognac-leather accent; hairline borders instead of shadows.
+ * Change the palette here and every component follows.
+ */
+@theme {
+  --font-sans: 'Instrument Sans Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono Variable', ui-monospace, monospace;
+
+  --color-paper: #f6f3ec;
+  --color-surface: #fffdf8;
+  --color-sunken: #efeae0;
+  --color-line: #e2dbcd;
+  --color-line-strong: #cfc5b3;
+  --color-ink: #1d1a16;
+  --color-ink-muted: #5f574b;
+  --color-ink-faint: #8c8273;
+  --color-accent: #b4561f;
+  --color-accent-strong: #8f4012;
+  --color-accent-soft: #f4e2d3;
+  --color-danger: #a8322a;
+  --color-danger-soft: #f7e0dc;
+  --color-success: #3f6b4a;
+
+  --radius-control: 10px;
+  --radius-panel: 14px;
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    @apply bg-paper font-sans text-ink antialiased;
+    font-feature-settings: 'ss01', 'cv11';
+  }
+
+  ::selection {
+    @apply bg-accent-soft text-ink;
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-accent;
+  }
+}

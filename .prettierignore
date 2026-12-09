@@ -1,0 +1,15 @@
+# .NET owns these; dotnet format checks them.
+apps/api/
+*.cs
+*.csproj
+*.slnx
+
+# Generated
+packages/api-client/openapi/
+packages/api-client/src/schema.gen.ts
+pnpm-lock.yaml
+dist/
+coverage/
+playwright-report/
+test-results/
+.playwright-mcp/

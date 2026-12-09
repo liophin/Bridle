@@ -1,3 +1,4 @@
+using System.Text.Json;
 using System.Text.Json.Serialization;
 using Bridle.Api.Authorization;
 using Bridle.Api.Contracts;
@@ -29,10 +30,14 @@ public static class ApiServices
         services.Configure<AuthSessionOptions>(configuration.GetSection(AuthSessionOptions.SectionName));
 
         services
-            .AddControllers(options => options.SuppressImplicitRequiredAttributeForNonNullableReferenceTypes = true)
-            .AddJsonOptions(options => options.JsonSerializerOptions.Converters.Add(new JsonStringEnumConverter()))
+            .AddControllers(options =>
+            {
+                options.SuppressImplicitRequiredAttributeForNonNullableReferenceTypes = true;
+                options.Conventions.Add(new SuccessResponseConvention());
+            })
+            .AddJsonOptions(options => ConfigureJson(options.JsonSerializerOptions))
             .ConfigureApiBehaviorOptions(options => options.InvalidModelStateResponseFactory = InvalidModelState);
-        services.ConfigureHttpJsonOptions(options => options.SerializerOptions.Converters.Add(new JsonStringEnumConverter()));
+        services.ConfigureHttpJsonOptions(options => ConfigureJson(options.SerializerOptions));
 
         services.AddBridleAuthentication();
         services.AddApiRateLimiting(configuration);
@@ -81,6 +86,16 @@ public static class ApiServices
         services.AddSingleton<IAuthorizationPolicyProvider, PermissionPolicyProvider>();
         services.AddSingleton<IAuthorizationHandler, PermissionAuthorizationHandler>();
         services.AddSingleton<IAuthorizationMiddlewareResultHandler, EnvelopeAuthorizationResultHandler>();
+    }
+
+    /// <summary>
+    /// Enums travel as strings, and numbers only as JSON numbers: the web default also accepts "42", which makes every
+    /// number in the OpenAPI document (and so in the generated client) <c>integer | string</c>.
+    /// </summary>
+    private static void ConfigureJson(JsonSerializerOptions options)
+    {
+        options.Converters.Add(new JsonStringEnumConverter());
+        options.NumberHandling = JsonNumberHandling.Strict;
     }
 
     /// <summary>Malformed JSON or an unbindable value gets the same envelope as a validator failure.</summary>
