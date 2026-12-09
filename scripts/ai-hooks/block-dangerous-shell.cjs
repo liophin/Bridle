@@ -86,7 +86,13 @@ const RULES = [
   { name: 'dotnet ef database drop', pattern: /\bef\s+database\s+drop\b/i },
   { name: 'dotnet ef database update <target>', test: efUpdateWithTarget },
   { name: 'SQL DROP', pattern: /\bdrop\s+(table|database|schema)\b/i },
-  { name: 'SQL TRUNCATE', pattern: /\btruncate\s+(table\s+)?["\w]/i },
+  // A table name followed by the end of the statement. Hyphenated words are not SQL identifiers, so the Tailwind
+  // class `truncate text-sm` and the coreutils `truncate -s 0 file` stay allowed.
+  {
+    name: 'SQL TRUNCATE',
+    pattern:
+      /\btruncate\s+(?:table\s+)?(?:only\s+)?"?[a-z_][\w.]*"?\s*(?:;|,|["')]|\bcascade\b|\brestrict\b|\brestart\b|\bcontinue\b|$)/im,
+  },
   { name: 'SQL DELETE FROM', pattern: /\bdelete\s+from\b/i },
   {
     name: 'docker volume removal',
