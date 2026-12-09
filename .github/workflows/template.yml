@@ -1,0 +1,62 @@
+name: template
+
+# Proves the template still produces a working project: pack it, install it, generate one, look for anything the
+# rename missed, then build and test the result. Only exists in the template repository (excluded from output).
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: template-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  generate:
+    runs-on: ${{ fromJSON(vars.BRIDLE_RUNNER || '"ubuntu-latest"') }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          global-json-file: global.json
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+
+      - name: Pack and install
+        run: |
+          dotnet pack templates/Bridle.Templates.csproj -o artifacts
+          dotnet new install artifacts/Bridle.Templates.*.nupkg
+
+      - name: Generate
+        run: dotnet new bridle -n Demo -o "$RUNNER_TEMP/Demo"
+
+      - name: Nothing is left with the template's name
+        working-directory: ${{ runner.temp }}/Demo
+        run: |
+          if grep -rIl 'Bridle\|bridle\|BRIDLE' . || find . -iname '*bridle*' | grep .; then
+            echo "::error::The generated project still contains the template name."
+            exit 1
+          fi
+
+      - name: Build and test the generated API
+        working-directory: ${{ runner.temp }}/Demo
+        env:
+          DEMO_TEST_REQUIRE_DATABASE: 'true'
+        run: |
+          dotnet build apps/api/Demo.slnx
+          dotnet test --solution apps/api/Demo.slnx --no-build
+          dotnet format apps/api/Demo.slnx --verify-no-changes
+
+      - name: Check the generated web workspace
+        working-directory: ${{ runner.temp }}/Demo
+        run: |
+          pnpm install --frozen-lockfile
+          pnpm check
+          pnpm test:hooks

@@ -1,0 +1,40 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    Packs the whole repository as a `dotnet new` template:
+
+      dotnet pack templates/Bridle.Templates.csproj -o artifacts
+      dotnet new install artifacts/Bridle.Templates.<version>.nupkg
+      dotnet new bridle -n MyApp
+
+    Exclusions mirror .template.config/template.json; keep the two lists in step.
+  -->
+  <PropertyGroup>
+    <PackageType>Template</PackageType>
+    <PackageId>Bridle.Templates</PackageId>
+    <Version>0.1.0</Version>
+    <Title>Bridle</Title>
+    <Authors>Bridle contributors</Authors>
+    <Description>Reins for AI-built .NET apps: an ASP.NET Core + React monorepo with agent rules, commands and hooks built in.</Description>
+    <PackageTags>dotnet-new;templates;aspnetcore;react;clean-architecture;ai</PackageTags>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <RepositoryUrl>https://github.com/liophin/bridle</RepositoryUrl>
+    <TargetFramework>net10.0</TargetFramework>
+    <IncludeContentInPack>true</IncludeContentInPack>
+    <IncludeBuildOutput>false</IncludeBuildOutput>
+    <ContentTargetFolders>content</ContentTargetFolders>
+    <EnableDefaultItems>false</EnableDefaultItems>
+    <!-- Dotfiles (.gitignore, .github/, .claude/) are part of the template. -->
+    <NoDefaultExcludes>true</NoDefaultExcludes>
+    <NoWarn>$(NoWarn);NU5110;NU5111;NU5128</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Content Include="..\**\*"
+             Exclude="..\templates\**;..\.git\**;..\**\bin\**;..\**\obj\**;..\**\node_modules\**;..\**\dist\**;..\**\.turbo\**;..\**\TestResults\**;..\**\playwright-report\**;..\**\test-results\**;..\.playwright-mcp\**;..\artifacts\**;..\.env;..\.mcp.json;..\.claude\settings.local.json;..\.claude\scheduled_tasks.lock;..\**\*.tsbuildinfo"
+             PackagePath="content\Bridle\%(RecursiveDir)%(Filename)%(Extension)" />
+    <None Include="..\README.md" Pack="true" PackagePath="\" />
+  </ItemGroup>
+
+</Project>

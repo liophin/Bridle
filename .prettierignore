@@ -13,3 +13,7 @@ coverage/
 playwright-report/
 test-results/
 .playwright-mcp/
+
+# Markdown is not machine-formatted: table column widths depend on the project name, so a project generated from
+# the template (`dotnet new bridle -n X`) would otherwise fail the format check on its own docs.
+*.md
