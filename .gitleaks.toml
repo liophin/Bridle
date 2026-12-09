@@ -1,0 +1,15 @@
+# gitleaks configuration: the default rules, plus an allowlist for the deliberately fake development values the
+# template ships with. Add to the allowlist only values that are fake by construction, never a real secret.
+title = "bridle"
+
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Fake development and test values"
+regexes = [
+  '''dev-only-signing-key-change-me-[0-9a-z]+''',
+  '''integration-tests-only-signing-key-[0-9]+''',
+  '''openapi-document-generation-only-never-used-for-tokens''',
+  '''bridle-dev-password''',
+]

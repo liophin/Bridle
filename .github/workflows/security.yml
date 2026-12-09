@@ -1,0 +1,27 @@
+name: security
+
+# Secret scanning with gitleaks over the full history, on every push and pull request and weekly. Runs the
+# gitleaks CLI image directly, so no licence key is needed. Findings are redacted in the log.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: '0 4 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  gitleaks:
+    runs-on: ${{ fromJSON(vars.BRIDLE_RUNNER || '"ubuntu-latest"') }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+      - name: Scan the whole history
+        run: >
+          docker run --rm -v "$PWD:/repo" -w /repo ghcr.io/gitleaks/gitleaks:v8.30.1
+          git . --config .gitleaks.toml --redact --verbose --exit-code 1

@@ -1,0 +1,94 @@
+# The whole stack on one machine: PostgreSQL, Redis, the API (migrated before it starts) and the admin panel.
+#
+#   docker compose up --build        (from the repository root, through compose.yaml)
+#   open http://localhost:8080       sign in with BOOTSTRAP_ADMIN_EMAIL / BOOTSTRAP_ADMIN_PASSWORD
+#
+# Only the admin panel is published. The API is reached through it at /api; the database and Redis are not
+# reachable from the host at all. Every default below is a development value; see .env.example at the repository root.
+
+name: bridle
+
+x-api-environment: &api-environment
+  ASPNETCORE_ENVIRONMENT: Production
+  ConnectionStrings__Database: Host=postgres;Database=${POSTGRES_DB:-bridle};Username=${POSTGRES_USER:-bridle};Password=${POSTGRES_PASSWORD:-bridle-dev-password}
+  ConnectionStrings__Redis: redis:6379
+  Jwt__SigningKey: ${JWT_SIGNING_KEY:-dev-only-signing-key-change-me-0123456789abcdef}
+  Bootstrap__AdminEmail: ${BOOTSTRAP_ADMIN_EMAIL:-admin@example.com}
+  Bootstrap__AdminPassword: ${BOOTSTRAP_ADMIN_PASSWORD:-ChangeMe123!}
+
+services:
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-bridle}
+      POSTGRES_USER: ${POSTGRES_USER:-bridle}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-bridle-dev-password}
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U "$${POSTGRES_USER}" -d "$${POSTGRES_DB}"']
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    restart: unless-stopped
+
+  redis:
+    image: redis:7-alpine
+    command: ['redis-server', '--save', '', '--appendonly', 'no']
+    healthcheck:
+      test: ['CMD', 'redis-cli', 'ping']
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    restart: unless-stopped
+
+  # Applies migrations and seeds, then exits. The API starts only after it succeeded.
+  migrate:
+    image: ghcr.io/${BRIDLE_IMAGE_OWNER:-bridle}/bridle-api:${BRIDLE_TAG:-local}
+    build:
+      context: ..
+      dockerfile: deploy/api.Dockerfile
+    command: ['migrate']
+    environment: *api-environment
+    depends_on:
+      postgres:
+        condition: service_healthy
+    restart: 'no'
+
+  api:
+    image: ghcr.io/${BRIDLE_IMAGE_OWNER:-bridle}/bridle-api:${BRIDLE_TAG:-local}
+    environment: *api-environment
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+      redis:
+        condition: service_healthy
+    healthcheck:
+      # The runtime image has no curl or wget; bash's /dev/tcp is enough to ask for /health.
+      test:
+        [
+          'CMD',
+          'bash',
+          '-c',
+          'exec 3<>/dev/tcp/127.0.0.1/8080 && printf "GET /health HTTP/1.0\r\n\r\n" >&3 && grep -q " 200 " <&3',
+        ]
+      interval: 5s
+      timeout: 3s
+      retries: 30
+      start_period: 5s
+    restart: unless-stopped
+
+  admin:
+    image: ghcr.io/${BRIDLE_IMAGE_OWNER:-bridle}/bridle-admin:${BRIDLE_TAG:-local}
+    build:
+      context: ..
+      dockerfile: deploy/admin.Dockerfile
+    ports:
+      - '${ADMIN_PORT:-8080}:80'
+    depends_on:
+      api:
+        condition: service_healthy
+    restart: unless-stopped
+
+volumes:
+  postgres-data:

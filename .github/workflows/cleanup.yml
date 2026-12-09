@@ -1,0 +1,49 @@
+name: cleanup
+
+# Keeps storage bounded: drops the Actions caches of a pull request once it closes, and prunes old container image
+# versions weekly, keeping the most recent ones (and so the rollback targets).
+
+on:
+  pull_request:
+    types: [closed]
+  schedule:
+    - cron: '0 3 * * 0'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  pr-caches:
+    if: github.event_name == 'pull_request'
+    runs-on: ${{ fromJSON(vars.BRIDLE_RUNNER || '"ubuntu-latest"') }}
+    permissions:
+      actions: write
+    steps:
+      - name: Delete this pull request's caches
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          REF: refs/pull/${{ github.event.pull_request.number }}/merge
+        run: |
+          for id in $(gh cache list --ref "$REF" --limit 100 --json id --jq '.[].id'); do
+            gh cache delete "$id"
+          done
+
+  images:
+    if: github.event_name != 'pull_request'
+    runs-on: ${{ fromJSON(vars.BRIDLE_RUNNER || '"ubuntu-latest"') }}
+    permissions:
+      packages: write
+    strategy:
+      fail-fast: false
+      matrix:
+        image: [bridle-api, bridle-admin]
+    steps:
+      - uses: actions/delete-package-versions@e5bc658cc4c965c472efe991f8beea3981499c55 # v5.0.0
+        # The package does not exist until the first image is published.
+        continue-on-error: true
+        with:
+          package-name: ${{ matrix.image }}
+          package-type: container
+          min-versions-to-keep: 20

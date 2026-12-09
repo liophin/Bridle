@@ -1,0 +1,18 @@
+# Keep the build context small and free of local state and secrets.
+**/bin
+**/obj
+**/node_modules
+**/dist
+**/.turbo
+**/TestResults
+**/playwright-report
+**/test-results
+.git
+.github
+.claude
+.playwright-mcp
+docs
+**/.env
+**/.env.*
+!**/.env.example
+**/appsettings.Local.json
