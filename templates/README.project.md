@@ -43,5 +43,5 @@ and [docs/guide/adding-a-feature.md](docs/guide/adding-a-feature.md) explains th
 
 - [Architecture](docs/architecture.md)
 - [Rules](docs/guide/rules.md), [AI boundaries](docs/guide/ai-boundaries.md), [Working safely](docs/guide/ai-safety.md)
-- [Migrations](docs/guide/migration-safety.md), [MCP servers](docs/guide/mcp.md)
+- [CI/CD](docs/guide/ci-cd.md), [Migrations](docs/guide/migration-safety.md), [MCP servers](docs/guide/mcp.md)
 - [Decisions](docs/adr/)

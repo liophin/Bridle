@@ -1,6 +1,6 @@
 {
   "$schema": "http://json.schemastore.org/template",
-  "author": "Bridle contributors",
+  "author": "Liophin Software",
   "classifications": ["Web", "API", "React", "Monorepo", "AI"],
   "identity": "Bridle.Template",
   "name": "Bridle: .NET + React monorepo for AI-built apps",

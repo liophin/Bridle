@@ -1,4 +1,7 @@
 version: 2
+
+# Minor and patch updates only. Major versions (a new .NET, Node or base image line) are upgrades to plan, not
+# weekly chores; remove an ecosystem's `version-update:semver-major` rule to have them proposed again.
 updates:
   - package-ecosystem: nuget
     directory: /apps/api
@@ -8,6 +11,8 @@ updates:
       nuget-minor:
         update-types: [minor, patch]
     ignore:
+      - dependency-name: '*'
+        update-types: ['version-update:semver-major']
       # 12.x is the last Apache-2.0 line; 13+ is commercially licensed.
       - dependency-name: MediatR
         versions: ['>=13.0.0']
@@ -19,6 +24,9 @@ updates:
     groups:
       npm-minor:
         update-types: [minor, patch]
+    ignore:
+      - dependency-name: '*'
+        update-types: ['version-update:semver-major']
 
   - package-ecosystem: github-actions
     directory: /
@@ -27,8 +35,14 @@ updates:
     groups:
       actions:
         patterns: ['*']
+    ignore:
+      - dependency-name: '*'
+        update-types: ['version-update:semver-major']
 
   - package-ecosystem: docker
     directory: /deploy
     schedule:
       interval: weekly
+    ignore:
+      - dependency-name: '*'
+        update-types: ['version-update:semver-major']

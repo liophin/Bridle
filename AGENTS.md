@@ -62,6 +62,7 @@ docker compose up --build                           # http://localhost:8080
 | Adding a feature, step by step                     | [`docs/guide/adding-a-feature.md`](docs/guide/adding-a-feature.md) |
 | First steps, trimming optional parts | [`docs/guide/first-steps.md`](docs/guide/first-steps.md) |
 | Removing the Notes example | [`docs/guide/removing-notes.md`](docs/guide/removing-notes.md) |
+| CI/CD: workflows, runners, deploying | [`docs/guide/ci-cd.md`](docs/guide/ci-cd.md) |
 | Migrations                                         | [`docs/guide/migration-safety.md`](docs/guide/migration-safety.md) |
 | API specifics                                      | [`apps/api/AGENTS.md`](apps/api/AGENTS.md)                         |
 | Admin panel specifics                              | [`apps/admin/AGENTS.md`](apps/admin/AGENTS.md)                     |

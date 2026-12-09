@@ -8,7 +8,7 @@
       `openssl rand -base64 48`. The development values in `appsettings.Development.json` are for your machine only.
 - [ ] **Run it:** `docker compose up --build`, sign in, create a note. If that works, the whole chain works.
 - [ ] **CI.** Push to GitHub. To use your own runners, set the repository variable `BRIDLE_RUNNER` (for example
-      `["self-hosted","linux"]`). Images go to `ghcr.io/<owner>/bridle-api` and `bridle-admin`.
+      `["self-hosted","linux"]`). Images go to `ghcr.io/<owner>/bridle-api` and `bridle-admin`. Details: [ci-cd.md](ci-cd.md).
 - [ ] **Agents.** Read `AGENTS.md`. Add anything specific to your product to `docs/guide/rules.md`.
 - [ ] **First feature:** `/feature <what it is>`, or follow `docs/guide/adding-a-feature.md`.
 - [ ] **Remove Notes** once your feature exists: `/remove-notes <Feature>` or `docs/guide/removing-notes.md`.

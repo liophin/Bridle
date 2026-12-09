@@ -136,14 +136,17 @@ AGENTS.md, CLAUDE.md        the entry points for agents
 lints and type-checks the web workspace, verifies the generated client is current, runs the Compose stack with
 Playwright, and publishes images to GHCR from `main`. `security.yml` runs gitleaks over the full history.
 `cleanup.yml` prunes pull request caches and old images. To use your own runners, set the repository variable
-`BRIDLE_RUNNER` to a label list such as `["self-hosted","linux"]`.
+`BRIDLE_RUNNER` to a label list such as `["self-hosted","linux"]`. How to turn it on, run it on your own
+machines, keep the minutes down and deploy the images: [docs/guide/ci-cd.md](docs/guide/ci-cd.md).
+
+Actions is turned off in this template repository itself; projects created from it start with it on.
 
 ## Documentation
 
 - [Architecture](docs/architecture.md)
 - [First steps and trimming](docs/guide/first-steps.md) · [Adding a feature](docs/guide/adding-a-feature.md) · [Removing the Notes example](docs/guide/removing-notes.md)
 - [Rules](docs/guide/rules.md) · [AI boundaries](docs/guide/ai-boundaries.md) · [Working safely](docs/guide/ai-safety.md)
-- [Migrations](docs/guide/migration-safety.md) · [MCP servers](docs/guide/mcp.md)
+- [CI/CD](docs/guide/ci-cd.md) · [Migrations](docs/guide/migration-safety.md) · [MCP servers](docs/guide/mcp.md)
 - [Decisions](docs/adr/)
 - [Contributing](CONTRIBUTING.md)
 

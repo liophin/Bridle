@@ -14,12 +14,12 @@
     <PackageId>Bridle.Templates</PackageId>
     <Version>0.1.0</Version>
     <Title>Bridle</Title>
-    <Authors>Bridle contributors</Authors>
+    <Authors>Liophin Software</Authors>
     <Description>Reins for AI-built .NET apps: an ASP.NET Core + React monorepo with agent rules, commands and hooks built in.</Description>
     <PackageTags>dotnet-new;templates;aspnetcore;react;clean-architecture;ai</PackageTags>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
     <PackageReadmeFile>README.md</PackageReadmeFile>
-    <RepositoryUrl>https://github.com/liophin/bridle</RepositoryUrl>
+    <RepositoryUrl>https://github.com/liophin/Bridle</RepositoryUrl>
     <TargetFramework>net10.0</TargetFramework>
     <IncludeContentInPack>true</IncludeContentInPack>
     <IncludeBuildOutput>false</IncludeBuildOutput>
