@@ -25,7 +25,8 @@ accident. Bridle gives them both:
   endpoint does not declare who may call it.
 - **A contract the compiler checks.** The admin panel's API client is generated from the OpenAPI document, and
   CI fails when the two drift.
-- **Commands for the routine:** `/feature`, `/migration`, `/review`, `/commit`, `/test`.
+- **Commands for the routine:** `/feature`, `/migration`, `/review`, `/commit`, `/test`, and `/remove-notes`
+  once your first feature can take over as the example.
 
 ## Up and running in 60 seconds
 
@@ -140,7 +141,7 @@ Playwright, and publishes images to GHCR from `main`. `security.yml` runs gitlea
 ## Documentation
 
 - [Architecture](docs/architecture.md)
-- [Adding a feature](docs/guide/adding-a-feature.md)
+- [First steps and trimming](docs/guide/first-steps.md) · [Adding a feature](docs/guide/adding-a-feature.md) · [Removing the Notes example](docs/guide/removing-notes.md)
 - [Rules](docs/guide/rules.md) · [AI boundaries](docs/guide/ai-boundaries.md) · [Working safely](docs/guide/ai-safety.md)
 - [Migrations](docs/guide/migration-safety.md) · [MCP servers](docs/guide/mcp.md)
 - [Decisions](docs/adr/)

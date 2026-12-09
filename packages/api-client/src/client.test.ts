@@ -19,14 +19,12 @@ const ok = (data: unknown) => json(200, { success: true, data, error: null });
 const fail = (status: number, code: string) =>
   json(status, { success: false, data: null, error: { code, message: code } });
 
-const page = { items: [], totalCount: 0, page: 1, pageSize: 20, totalPages: 0 };
-
 describe('createApiClient', () => {
   beforeEach(() => localStorage.clear());
 
   it('signs in and sends the token on later requests', async () => {
     const fetch = vi.fn(async (request: Request) =>
-      request.url.endsWith('/api/auth/login') ? ok(session('t1')) : ok(page),
+      request.url.endsWith('/api/auth/login') ? ok(session('t1')) : ok(user),
     );
     const client = createApiClient({
       baseUrl: 'http://localhost',
@@ -34,7 +32,7 @@ describe('createApiClient', () => {
     });
 
     await client.signIn('a@example.test', 'secret');
-    await unwrap(client.http.GET('/api/notes'));
+    await unwrap(client.http.GET('/api/auth/me'));
 
     const last = fetch.mock.calls.at(-1)?.[0];
     expect(last?.headers.get('Authorization')).toBe('Bearer t1');
@@ -50,7 +48,7 @@ describe('createApiClient', () => {
         return ok(session('new'));
       }
       return request.headers.get('Authorization') === 'Bearer new'
-        ? ok(page)
+        ? ok(user)
         : fail(401, 'auth.unauthenticated');
     });
     const client = createApiClient({
@@ -60,9 +58,9 @@ describe('createApiClient', () => {
     await client.signIn('a@example.test', 'secret');
 
     const results = await Promise.all([
-      unwrap(client.http.GET('/api/notes')),
-      unwrap(client.http.GET('/api/notes')),
-      unwrap(client.http.GET('/api/notes')),
+      unwrap(client.http.GET('/api/auth/me')),
+      unwrap(client.http.GET('/api/auth/me')),
+      unwrap(client.http.GET('/api/auth/me')),
     ]);
 
     expect(results).toHaveLength(3);
@@ -84,7 +82,7 @@ describe('createApiClient', () => {
     });
     await client.signIn('a@example.test', 'secret');
 
-    await expect(unwrap(client.http.GET('/api/notes'))).rejects.toMatchObject({
+    await expect(unwrap(client.http.GET('/api/auth/me'))).rejects.toMatchObject({
       code: 'auth.unauthenticated',
     });
     expect(client.session.getState().status).toBe('anonymous');

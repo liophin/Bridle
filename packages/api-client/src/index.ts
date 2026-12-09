@@ -14,9 +14,21 @@ export type { components, paths } from './schema.gen';
 
 import type { components } from './schema.gen';
 
-/** DTO shortcuts, so screens never write `components['schemas'][...]`. */
-export type NoteDto = components['schemas']['NoteDto'];
-export type NoteRequest = components['schemas']['NoteRequest'];
-export type PagedResult<T> = Omit<components['schemas']['PagedResultOfNoteDto'], 'items'> & {
+/** One page of a list, as every list endpoint returns it (`PagedResult<T>` in the API). */
+export interface PagedResult<T> {
   items: T[];
-};
+  totalCount: number;
+  page: number;
+  pageSize: number;
+  totalPages?: number;
+}
+
+/** Every schema in the OpenAPI document, by name: `Schemas['NoteDto']`. */
+export type Schemas = components['schemas'];
+
+// DTO shortcuts, so screens never write `Schemas[...]` inline. One block per feature: removing a feature removes
+// its block.
+
+// Notes (reference module)
+export type NoteDto = Schemas['NoteDto'];
+export type NoteRequest = Schemas['NoteRequest'];

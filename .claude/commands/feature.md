@@ -5,7 +5,7 @@ argument-hint: <feature in plain words, e.g. "projects with a name, a status and
 
 Build this feature end to end: **$ARGUMENTS**
 
-Notes is the reference module. Every file you create has a Notes counterpart; open that counterpart before
+Notes is the reference module (or the feature that replaced it, see `docs/guide/removing-notes.md`). Every file you create has a Notes counterpart; open that counterpart before
 writing yours and follow it, including its comments, naming and tests. Read `docs/guide/adding-a-feature.md`
 first if you have not in this session.
 

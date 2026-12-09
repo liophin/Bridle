@@ -60,6 +60,8 @@ docker compose up --build                           # http://localhost:8080
 | -------------------------------------------------- | ------------------------------------------------------------------ |
 | Architecture, request flow, cross-cutting concerns | [`docs/architecture.md`](docs/architecture.md)                     |
 | Adding a feature, step by step                     | [`docs/guide/adding-a-feature.md`](docs/guide/adding-a-feature.md) |
+| First steps, trimming optional parts | [`docs/guide/first-steps.md`](docs/guide/first-steps.md) |
+| Removing the Notes example | [`docs/guide/removing-notes.md`](docs/guide/removing-notes.md) |
 | Migrations                                         | [`docs/guide/migration-safety.md`](docs/guide/migration-safety.md) |
 | API specifics                                      | [`apps/api/AGENTS.md`](apps/api/AGENTS.md)                         |
 | Admin panel specifics                              | [`apps/admin/AGENTS.md`](apps/admin/AGENTS.md)                     |
@@ -67,7 +69,7 @@ docker compose up --build                           # http://localhost:8080
 
 ## Agent tooling
 
-- **Commands** (`.claude/commands/`): `/feature`, `/migration`, `/review`, `/commit`, `/test`. They are plain
+- **Commands** (`.claude/commands/`): `/feature`, `/migration`, `/review`, `/commit`, `/test`, `/remove-notes`. They are plain
   Markdown procedures; an agent without slash commands can read and follow the file.
 - **Hooks** (`scripts/ai-hooks/`, registered in `.claude/settings.json`): block writes to secret files, block
   destructive shell, git and database commands, build and test before a commit, and format each written file.

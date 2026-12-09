@@ -28,6 +28,12 @@ pnpm check                                      # lint, typecheck, build, test, 
 pnpm openapi                                    # after changing an endpoint or DTO
 ```
 
+## First steps
+
+Work through [docs/guide/first-steps.md](docs/guide/first-steps.md): replace the development secrets, run the
+stack, build your first feature, then remove the Notes example ([removing-notes.md](docs/guide/removing-notes.md)).
+The same page lists the optional parts (Redis, e2e, image publishing, MCP) and how to drop each one.
+
 ## Working with agents
 
 Start with [AGENTS.md](AGENTS.md). Notes is the reference module; `/feature` builds new features in its shape,
