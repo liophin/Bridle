@@ -6,8 +6,8 @@
  *
  * does what `dotnet new bridle -n Acme` does: Bridle → Acme in file contents and paths, bridle → acme (npm scope,
  * Docker images, cookies, database names) and BRIDLE → ACME (environment variables). Only files tracked by git
- * are touched. The template packaging (.template.config/, templates/) and this script are removed afterwards,
- * because they only make sense in the template itself.
+ * are touched. README.md is replaced by templates/README.project.md, and the template packaging
+ * (.template.config/, templates/) and this script are removed, because they only make sense in the template.
  */
 import { execFileSync } from 'node:child_process';
 import {
@@ -90,6 +90,12 @@ for (const file of files) {
     directory = dirname(directory);
   }
 }
+
+// The template's README describes the template; a project gets the one written for projects.
+writeFileSync(
+  join(root, 'README.md'),
+  rename(readFileSync(join(root, 'templates/README.project.md'), 'utf8')),
+);
 
 for (const path of templateOnly) {
   rmSync(join(root, path), { recursive: true, force: true });

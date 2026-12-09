@@ -32,7 +32,7 @@
 
   <ItemGroup>
     <Content Include="..\**\*"
-             Exclude="..\templates\**;..\.git\**;..\**\bin\**;..\**\obj\**;..\**\node_modules\**;..\**\dist\**;..\**\.turbo\**;..\**\TestResults\**;..\**\playwright-report\**;..\**\test-results\**;..\.playwright-mcp\**;..\artifacts\**;..\.env;..\.mcp.json;..\.claude\settings.local.json;..\.claude\scheduled_tasks.lock;..\**\*.tsbuildinfo"
+             Exclude="..\templates\*.csproj;..\templates\bin\**;..\templates\obj\**;..\.git\**;..\**\bin\**;..\**\obj\**;..\**\node_modules\**;..\**\dist\**;..\**\.turbo\**;..\**\TestResults\**;..\**\playwright-report\**;..\**\test-results\**;..\.playwright-mcp\**;..\artifacts\**;..\.env;..\.mcp.json;..\.claude\settings.local.json;..\.claude\scheduled_tasks.lock;..\**\*.tsbuildinfo"
              PackagePath="content\Bridle\%(RecursiveDir)%(Filename)%(Extension)" />
     <None Include="..\README.md" Pack="true" PackagePath="\" />
   </ItemGroup>

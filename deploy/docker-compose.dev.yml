@@ -1,0 +1,12 @@
+# Publishes PostgreSQL and Redis on 127.0.0.1 for running the API and the admin panel from source:
+#
+#   docker compose -f deploy/docker-compose.yml -f deploy/docker-compose.dev.yml up -d postgres redis
+#
+# appsettings.Development.json already points at these ports with the same development credentials.
+services:
+  postgres:
+    ports:
+      - '127.0.0.1:5432:5432'
+  redis:
+    ports:
+      - '127.0.0.1:6379:6379'
