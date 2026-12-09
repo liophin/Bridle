@@ -16,7 +16,8 @@
     "format:check": "prettier --check .",
     "check": "turbo run lint typecheck build && turbo run test && prettier --check .",
     "openapi": "node scripts/openapi.mjs",
-    "openapi:check": "node scripts/openapi.mjs --check"
+    "openapi:check": "node scripts/openapi.mjs --check",
+    "test:hooks": "node --test scripts/ai-hooks/hooks.test.cjs"
   },
   "devDependencies": {
     "prettier": "^3.10.2",

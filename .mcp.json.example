@@ -1,0 +1,29 @@
+{
+  "$comment": "Copy to .mcp.json (ignored by git). Both servers are read-only. Credentials come from your environment, never from this file: set BRIDLE_MCP_DATABASE_URI to a connection string for a read-only role (see docs/guide/mcp.md) and GITHUB_PERSONAL_ACCESS_TOKEN to a fine-grained token with read access.",
+  "mcpServers": {
+    "postgres": {
+      "command": "uvx",
+      "args": ["postgres-mcp", "--access-mode=restricted"],
+      "env": {
+        "DATABASE_URI": "${BRIDLE_MCP_DATABASE_URI}"
+      }
+    },
+    "github": {
+      "command": "docker",
+      "args": [
+        "run",
+        "-i",
+        "--rm",
+        "-e",
+        "GITHUB_PERSONAL_ACCESS_TOKEN",
+        "-e",
+        "GITHUB_READ_ONLY",
+        "ghcr.io/github/github-mcp-server"
+      ],
+      "env": {
+        "GITHUB_PERSONAL_ACCESS_TOKEN": "${GITHUB_PERSONAL_ACCESS_TOKEN}",
+        "GITHUB_READ_ONLY": "1"
+      }
+    }
+  }
+}
