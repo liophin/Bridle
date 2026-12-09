@@ -16,6 +16,18 @@ public static class Permissions
         public const string Delete = "notes.delete";
     }
 
+    public static class Users
+    {
+        public const string Read = "users.read";
+        public const string Write = "users.write";
+    }
+
+    public static class Roles
+    {
+        public const string Read = "roles.read";
+        public const string Write = "roles.write";
+    }
+
     public static class Audit
     {
         public const string Read = "audit.read";

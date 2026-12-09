@@ -23,6 +23,8 @@ public sealed class Role : AuditableEntity
         return role;
     }
 
+    public void Rename(string name) => Name = Guard.NotBlank(name, nameof(Name), NameMaxLength);
+
     public void SetPermissions(IEnumerable<string> permissions)
     {
         ArgumentNullException.ThrowIfNull(permissions);

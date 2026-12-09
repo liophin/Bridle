@@ -1,26 +1,17 @@
 import { useSession } from '@bridle/api-client';
-import { LogOut, NotebookPen, type LucideIcon } from 'lucide-react';
+import { KeyRound, LogOut } from 'lucide-react';
+import { useState } from 'react';
 import { NavLink, Outlet, useNavigate } from 'react-router';
 import { Logo } from '@/components/Logo';
+import { navigation } from '@/components/navigation';
+import { ChangePasswordDialog } from '@/features/account/ChangePasswordDialog';
 import { apiClient, queryClient } from '@/lib/api';
 import { cn } from '@/lib/cn';
-
-interface NavItem {
-  to: string;
-  label: string;
-  icon: LucideIcon;
-  /** Hidden unless the user's role grants it. */
-  permission: string;
-}
-
-/** The navigation. A new feature adds one line here. */
-const navigation: NavItem[] = [
-  { to: '/notes', label: 'Notes', icon: NotebookPen, permission: 'notes.read' },
-];
 
 export function AppShell() {
   const session = useSession(apiClient.session);
   const navigate = useNavigate();
+  const [changingPassword, setChangingPassword] = useState(false);
   const items = navigation.filter((item) => session.user?.permissions.includes(item.permission));
   const initials = (session.user?.displayName ?? '?')
     .split(/\s+/)
@@ -58,43 +49,89 @@ export function AppShell() {
             </NavLink>
           ))}
         </nav>
-        <div className="mt-auto flex items-center gap-3 border-t border-line px-2 pt-5">
-          <span className="grid size-9 shrink-0 place-items-center rounded-full bg-ink font-mono text-xs text-paper">
-            {initials}
-          </span>
-          <div className="min-w-0 flex-1">
-            <p className="truncate text-sm font-medium">{session.user?.displayName}</p>
-            <p className="truncate font-mono text-xs text-ink-faint">{session.user?.role}</p>
+        <div className="mt-auto border-t border-line px-2 pt-5">
+          <div className="flex items-center gap-3">
+            <span className="grid size-9 shrink-0 place-items-center rounded-full bg-ink font-mono text-xs text-paper">
+              {initials}
+            </span>
+            <div className="min-w-0 flex-1">
+              <p className="truncate text-sm font-medium">{session.user?.displayName}</p>
+              <p className="truncate font-mono text-xs text-ink-faint">{session.user?.role}</p>
+            </div>
           </div>
-          <button
-            type="button"
-            onClick={signOut}
-            className="grid size-9 place-items-center rounded-control text-ink-muted hover:bg-surface hover:text-ink"
-            aria-label="Sign out"
-            title="Sign out"
-          >
-            <LogOut className="size-[18px]" />
-          </button>
+          <div className="mt-3 flex gap-1">
+            <button
+              type="button"
+              onClick={() => setChangingPassword(true)}
+              className="flex h-9 flex-1 items-center justify-center gap-2 rounded-control text-sm text-ink-muted hover:bg-surface hover:text-ink"
+            >
+              <KeyRound className="size-4" aria-hidden />
+              Password
+            </button>
+            <button
+              type="button"
+              onClick={signOut}
+              className="flex h-9 flex-1 items-center justify-center gap-2 rounded-control text-sm text-ink-muted hover:bg-surface hover:text-ink"
+            >
+              <LogOut className="size-4" aria-hidden />
+              Sign out
+            </button>
+          </div>
         </div>
       </aside>
 
-      <header className="sticky top-0 z-30 flex items-center justify-between border-b border-line bg-paper/90 px-4 pt-[env(safe-area-inset-top)] backdrop-blur lg:hidden">
-        <div className="flex h-14 items-center gap-5">
-          <Logo />
+      <header className="sticky top-0 z-30 border-b border-line bg-paper/90 pt-[env(safe-area-inset-top)] backdrop-blur lg:hidden">
+        <div className="flex items-center justify-between px-4">
+          <div className="flex h-14 items-center">
+            <Logo />
+          </div>
+          <div className="flex items-center">
+            <button
+              type="button"
+              onClick={() => setChangingPassword(true)}
+              className="grid size-11 place-items-center rounded-control text-ink-muted hover:bg-sunken hover:text-ink"
+              aria-label="Change password"
+            >
+              <KeyRound className="size-[18px]" />
+            </button>
+            <button
+              type="button"
+              onClick={signOut}
+              className="flex h-11 items-center gap-2 rounded-control px-3 text-sm font-medium text-ink-muted hover:bg-sunken hover:text-ink"
+            >
+              <LogOut className="size-4" aria-hidden />
+              Sign out
+            </button>
+          </div>
         </div>
-        <button
-          type="button"
-          onClick={signOut}
-          className="flex h-11 items-center gap-2 rounded-control px-3 text-sm font-medium text-ink-muted hover:bg-sunken hover:text-ink"
-        >
-          <LogOut className="size-4" aria-hidden />
-          Sign out
-        </button>
+        {items.length > 1 ? (
+          <nav aria-label="Main" className="flex gap-1 overflow-x-auto px-3 pb-2">
+            {items.map((item) => (
+              <NavLink
+                key={item.to}
+                to={item.to}
+                className={({ isActive }) =>
+                  cn(
+                    'flex h-10 shrink-0 items-center gap-2 rounded-control px-3 text-sm font-medium',
+                    isActive
+                      ? 'bg-ink text-paper'
+                      : 'text-ink-muted hover:bg-sunken hover:text-ink',
+                  )
+                }
+              >
+                <item.icon className="size-4" aria-hidden />
+                {item.label}
+              </NavLink>
+            ))}
+          </nav>
+        ) : null}
       </header>
 
       <main className="min-w-0 px-4 pt-6 pb-[max(2rem,env(safe-area-inset-bottom))] sm:px-8 lg:px-12 lg:pt-10">
         <Outlet />
       </main>
+
+      <ChangePasswordDialog open={changingPassword} onOpenChange={setChangingPassword} />
     </div>
   );
 }

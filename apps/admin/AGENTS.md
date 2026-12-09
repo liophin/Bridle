@@ -8,7 +8,7 @@ Read the repository root `AGENTS.md` first. This file adds what is specific to t
 src/main.tsx, App.tsx      Entry, routes (each feature lazy-loaded)
 src/lib/                   api.ts (the one client and QueryClient), messages.ts (error code → text), format.ts
 src/auth/                  LoginPage, RequireAuth (route guard), use-can (permission check for UI)
-src/components/            AppShell, Logo; ui/ holds the primitives (Button, Input, Field, Dialog, Spinner)
+src/components/            AppShell, navigation.ts (the menu), Logo; ui/ holds the primitives (Button, Input, Field, Dialog, Spinner)
 src/features/<area>/       One folder per feature: <area>-api.ts, <area>-params.ts, <entity>-form.ts, screens, __tests__/
 src/index.css              Design tokens (colours, fonts, radii). Components use these, never raw colours.
 e2e/                       Playwright smoke tests against a running stack

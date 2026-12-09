@@ -1,6 +1,7 @@
 using Bridle.Api.Contracts;
 using Bridle.Api.RateLimiting;
 using Bridle.Application.Features.Auth;
+using Bridle.Application.Features.Auth.Commands.ChangePassword;
 using Bridle.Application.Features.Auth.Commands.Login;
 using Bridle.Application.Features.Auth.Commands.Logout;
 using Bridle.Application.Features.Auth.Commands.RefreshSession;
@@ -18,6 +19,8 @@ namespace Bridle.Api.Controllers;
 public sealed class AuthController(ISender sender) : ApiControllerBase
 {
     public sealed record LoginRequest(string Email, string Password);
+
+    public sealed record ChangePasswordRequest(string CurrentPassword, string NewPassword);
 
     [HttpPost("login")]
     [AllowAnonymous]
@@ -51,6 +54,15 @@ public sealed class AuthController(ISender sender) : ApiControllerBase
         var result = await sender.Send(new LogoutCommand(RefreshCookie.Read(Request)), cancellationToken);
         RefreshCookie.Clear(Response);
         return RespondNoContent(result);
+    }
+
+    /// <summary>Changes the caller's password, ends their other sessions and returns a fresh one for this browser.</summary>
+    [HttpPost("password")]
+    [Authorize]
+    public async Task<ActionResult<ApiResponse<AuthSession>>> ChangePassword(ChangePasswordRequest request, CancellationToken cancellationToken)
+    {
+        ArgumentNullException.ThrowIfNull(request);
+        return IssueSession(await sender.Send(new ChangePasswordCommand(request.CurrentPassword, request.NewPassword), cancellationToken));
     }
 
     [HttpGet("me")]

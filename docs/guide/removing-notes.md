@@ -62,9 +62,9 @@ feature's main flow instead; CI's e2e job needs at least one). Then:
 
 | File | Change |
 | ---- | ------ |
-| `src/App.tsx` | remove the `NotesPage` lazy import and its route; point the index route `<Navigate to=...>` at your feature (left at `/notes`, it redirects in a loop). `lazy` stays imported for your feature's route |
-| `src/components/AppShell.tsx` | remove the Notes line from `navigation` and the `NotebookPen` icon import |
-| `src/auth/LoginPage.tsx` | change the `?? '/notes'` fallback to your feature's route; rewrite or remove the `slice` panel |
+| `src/App.tsx` | remove the `NotesPage` lazy import and its route. The index route sends users to the first screen their role can open, so it needs no change |
+| `src/components/navigation.ts` | remove the Notes line from `navigation` and the `NotebookPen` icon import |
+| `src/auth/LoginPage.tsx` | rewrite or remove the `slice` panel, which lists the Notes files |
 | `src/lib/messages.ts` | remove `notes.not_found` |
 | `src/lib/__tests__/messages.test.ts` | uses `notes.not_found`; use one of your codes |
 

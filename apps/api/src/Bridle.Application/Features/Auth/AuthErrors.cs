@@ -8,6 +8,9 @@ public static class AuthErrors
     public static readonly Error InvalidCredentials =
         Error.Unauthorized("auth.invalid_credentials", "The email or password is incorrect.");
 
+    public static readonly Error WrongCurrentPassword =
+        Error.Validation("auth.wrong_current_password", "The current password is incorrect.");
+
     public static readonly Error InvalidRefreshToken =
         Error.Unauthorized("auth.invalid_refresh_token", "The session has ended. Sign in again.");
 }

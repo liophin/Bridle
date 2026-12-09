@@ -51,8 +51,7 @@ environment variables. If you created your repository with GitHub's **Use this t
 `node scripts/rename.mjs Acme` once (this needs Node).
 
 A NuGet package (`dotnet new install Bridle.Templates`) is planned; until it is published, install from the clone
-as above. The Docker path is the newest part of the template: if `docker compose up` fails for you, please open an
-issue with the output. [docs/guide/docker.md](docs/guide/docker.md) covers the stack and common problems.
+as above. [docs/guide/docker.md](docs/guide/docker.md) covers the stack, its settings and common problems.
 
 ### Working on the code
 
@@ -104,6 +103,7 @@ translates. Details are in [docs/architecture.md](docs/architecture.md).
 | ------- | --- |
 | Authentication | JWT access tokens in memory, rotating refresh tokens in an HttpOnly cookie, reuse detection, security stamp |
 | Authorization | `[HasPermission("area.action")]`, roles holding permission sets, a test that every endpoint declares access |
+| Users and roles | Screens and endpoints to create users, edit roles and their permissions, deactivate accounts and change passwords; the last administrator cannot be locked out |
 | Validation | FluentValidation in the request pipeline, per-field error codes |
 | Errors | `Result<T>` from handlers, one exception middleware, one envelope for every response |
 | Data | PostgreSQL with EF Core, snake_case schema, migrations, soft delete, automatic audit trail |

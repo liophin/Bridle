@@ -32,3 +32,8 @@ export type Schemas = components['schemas'];
 // Notes (reference module)
 export type NoteDto = Schemas['NoteDto'];
 export type NoteRequest = Schemas['NoteRequest'];
+
+// Users and roles
+export type UserDto = Schemas['UserDto'];
+export type RoleDto = Schemas['RoleDto'];
+export type RoleRequest = Schemas['RoleRequest'];

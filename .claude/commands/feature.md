@@ -67,7 +67,7 @@ Add DTO shortcuts for the new types to `packages/api-client/src/index.ts`, as No
 | 2   | `<area>-params.ts` (list state in the URL)                                                        | `notes-params.ts`      |
 | 3   | `<entity>-form.ts` (zod schema mirroring the API limits)                                          | `note-form.ts`         |
 | 4   | `<Entities>Page.tsx`, `<Entity>Dialog.tsx`, `Delete<Entity>Dialog.tsx`                            | the Notes screens      |
-| 5   | A lazy route in `App.tsx` and one line in `AppShell.tsx` navigation, gated by the read permission | Notes                  |
+| 5   | A lazy route in `App.tsx` and one line in `components/navigation.ts`, gated by the read permission | Notes                  |
 | 6   | Tests in `features/<area>/__tests__/`                                                             | `notes-params.test.ts` |
 | 7   | An e2e scenario in `apps/admin/e2e/` when the feature has a main flow                             | `notes.spec.ts`        |
 

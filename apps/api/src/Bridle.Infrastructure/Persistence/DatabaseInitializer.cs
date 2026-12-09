@@ -17,8 +17,6 @@ public sealed partial class DatabaseInitializer(
     IOptions<BootstrapOptions> bootstrap,
     ILogger<DatabaseInitializer> logger)
 {
-    public const string AdministratorRole = "Administrator";
-
     public async Task MigrateAsync(CancellationToken cancellationToken = default)
     {
         var pending = (await dbContext.Database.GetPendingMigrationsAsync(cancellationToken)).ToList();
@@ -34,10 +32,10 @@ public sealed partial class DatabaseInitializer(
 
     public async Task SeedAsync(CancellationToken cancellationToken = default)
     {
-        var administrator = await dbContext.Roles.FirstOrDefaultAsync(role => role.Name == AdministratorRole, cancellationToken);
+        var administrator = await dbContext.Roles.FirstOrDefaultAsync(role => role.Name == SystemRoles.Administrator, cancellationToken);
         if (administrator is null)
         {
-            administrator = Role.Create(AdministratorRole, Permissions.All);
+            administrator = Role.Create(SystemRoles.Administrator, Permissions.All);
             dbContext.Roles.Add(administrator);
         }
         else if (!administrator.Permissions.SequenceEqual(Permissions.All))

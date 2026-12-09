@@ -108,7 +108,7 @@ apps/admin/src/features/projects/
   __tests__/
 ```
 
-Then: a lazy route in `App.tsx`, one line in the `navigation` array in `AppShell.tsx`, and a message for each new
+Then: a lazy route in `App.tsx`, one line in the `navigation` array in `components/navigation.ts`, and a message for each new
 error code in `lib/messages.ts`. Check the screens at 390 px and 1440 px.
 
 ## 10. Verify

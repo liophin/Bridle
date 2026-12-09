@@ -82,7 +82,12 @@ envelope, so a client handles exactly one error shape.
   stored only as a SHA-256 hash. Every refresh rotates it within a family; presenting a rotated token again
   revokes the whole family (reuse detection). Logout revokes the family.
 - **Permissions:** `area.action` constants in `Permissions`. A role holds a set of them; `[HasPermission]` on each
-  action requires one. The Administrator role is reconciled with `Permissions.All` at start-up.
+  action requires one. The Administrator role is reconciled with `Permissions.All` at start-up and cannot be
+  edited.
+- **Users and roles** (`Features/Users`, `Features/Roles`): changing a user's role, a role's permissions, a
+  password, or deactivating a user rotates the security stamp and clears its cache entry, so the change applies
+  on the next request. Deactivation and password changes also revoke refresh tokens. The last active
+  administrator cannot be deactivated or moved to another role.
 - **Client:** one refresh at a time per tab and a `localStorage` lock across tabs, so rotation never races; a 401
   triggers the refresh and one retry.
 

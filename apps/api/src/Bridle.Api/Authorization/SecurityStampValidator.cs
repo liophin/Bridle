@@ -1,4 +1,5 @@
 using Bridle.Application.Common.Authorization;
+using Bridle.Application.Common.Security;
 using Bridle.Infrastructure.Persistence;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.EntityFrameworkCore;
@@ -13,8 +14,6 @@ namespace Bridle.Api.Authorization;
 /// </summary>
 public static class SecurityStampValidator
 {
-    public static string CacheKey(Guid userId) => $"auth:stamp:{userId:N}";
-
     public static async Task ValidateAsync(TokenValidatedContext context)
     {
         ArgumentNullException.ThrowIfNull(context);
@@ -29,7 +28,7 @@ public static class SecurityStampValidator
         var services = context.HttpContext.RequestServices;
         var cache = services.GetRequiredService<HybridCache>();
         var current = await cache.GetOrCreateAsync(
-            CacheKey(userId),
+            SecurityStampCache.Key(userId),
             async cancellationToken =>
             {
                 var dbContext = services.GetRequiredService<AppDbContext>();

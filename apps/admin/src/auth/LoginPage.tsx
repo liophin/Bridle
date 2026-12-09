@@ -38,7 +38,7 @@ export function LoginPage() {
     defaultValues: { email: '', password: '' },
   });
   const { errors, isSubmitting } = form.formState;
-  const from = (location.state as { from?: string } | null)?.from ?? '/notes';
+  const from = (location.state as { from?: string } | null)?.from ?? '/';
 
   if (session.status === 'authenticated') {
     return <Navigate to={from} replace />;

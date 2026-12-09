@@ -29,6 +29,7 @@ public static class DependencyInjection
         ValidatorOptions.Global.LanguageManager.Culture = CultureInfo.InvariantCulture;
 
         services.AddScoped<SessionIssuer>();
+        services.AddScoped<UserSessions>();
 
         return services;
     }

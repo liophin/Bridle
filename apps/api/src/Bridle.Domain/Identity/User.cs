@@ -46,6 +46,23 @@ public sealed class User : AuditableEntity
     public void UpgradePasswordHash(string passwordHash) =>
         PasswordHash = Guard.NotBlank(passwordHash, nameof(PasswordHash), 1024);
 
+    public void UpdateProfile(string displayName) =>
+        DisplayName = Guard.NotBlank(displayName, nameof(DisplayName), DisplayNameMaxLength);
+
+    /// <summary>Moves the user to another role. Issued tokens carry the old permissions, so they stop working.</summary>
+    public void AssignRole(Guid roleId)
+    {
+        if (roleId == RoleId)
+        {
+            return;
+        }
+
+        RoleId = roleId;
+        RotateSecurityStamp();
+    }
+
+    public void Activate() => IsActive = true;
+
     public void Deactivate()
     {
         IsActive = false;
