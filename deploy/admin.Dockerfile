@@ -18,7 +18,7 @@ COPY packages packages
 COPY apps/admin apps/admin
 RUN pnpm --filter @bridle/admin run build
 
-FROM nginx:1.29-alpine AS runtime
+FROM nginx:1.31-alpine AS runtime
 COPY deploy/nginx/admin.conf /etc/nginx/conf.d/default.conf
 COPY deploy/nginx/security-headers.conf /etc/nginx/snippets/security-headers.conf
 COPY --from=build /repo/apps/admin/dist /usr/share/nginx/html
