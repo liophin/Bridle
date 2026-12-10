@@ -105,7 +105,10 @@ export function AppShell() {
           </div>
         </div>
         {items.length > 1 ? (
-          <nav aria-label="Main" className="flex gap-1 overflow-x-auto px-3 pb-2">
+          <nav
+            aria-label="Main"
+            className="flex gap-1 overflow-x-auto px-3 pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+          >
             {items.map((item) => (
               <NavLink
                 key={item.to}
