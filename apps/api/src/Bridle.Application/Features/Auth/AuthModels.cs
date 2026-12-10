@@ -29,4 +29,11 @@ public sealed class AuthSessionOptions
 
     /// <summary>How long a refresh token (and so a signed-in browser) stays valid without use.</summary>
     public int RefreshTokenDays { get; set; } = 14;
+
+    /// <summary>
+    /// How long a just-rotated refresh token is still accepted. A browser that reloads while a refresh is in flight
+    /// never receives the new cookie and presents the old one again; inside this window that is a lost response, not
+    /// theft, and it gets a fresh token instead of ending the sign-in. 0 disables the window.
+    /// </summary>
+    public int RefreshReuseGraceSeconds { get; set; } = 10;
 }

@@ -80,7 +80,9 @@ envelope, so a client handles exactly one error shape.
   `email`, `name`, `role`, one `perm` per permission, and the user's security stamp.
 - **Refresh token:** 256 random bits in an `HttpOnly; Secure; SameSite=Strict` cookie scoped to `/api/auth`,
   stored only as a SHA-256 hash. Every refresh rotates it within a family; presenting a rotated token again
-  revokes the whole family (reuse detection). Logout revokes the family.
+  revokes the whole family (reuse detection). A token rotated less than `Auth:RefreshReuseGraceSeconds` (10) ago is
+  the exception: a reload during a refresh loses the new cookie, so the old one gets a fresh token instead of a
+  sign-out. Logout revokes the family.
 - **Permissions:** `area.action` constants in `Permissions`. A role holds a set of them; `[HasPermission]` on each
   action requires one. The Administrator role is reconciled with `Permissions.All` at start-up and cannot be
   edited.

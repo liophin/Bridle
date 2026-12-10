@@ -110,6 +110,8 @@ public sealed class ApiFactory : WebApplicationFactory<Program>, IAsyncLifetime
         builder.UseSetting("Bootstrap:AdminEmail", AdminEmail);
         builder.UseSetting("Bootstrap:AdminPassword", AdminPassword);
         builder.UseSetting("RateLimiting:Enabled", "false");
+        // Strict by default, so reuse detection is tested as such; RefreshGraceTests turns the window on.
+        builder.UseSetting("Auth:RefreshReuseGraceSeconds", "0");
         builder.ConfigureLogging(logging => logging.ClearProviders());
     }
 

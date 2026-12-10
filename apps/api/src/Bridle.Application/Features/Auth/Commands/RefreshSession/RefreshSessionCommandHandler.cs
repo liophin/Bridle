@@ -3,12 +3,19 @@ using Bridle.Application.Common.Models;
 using Bridle.Application.Common.Security;
 using MediatR;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Options;
 
 namespace Bridle.Application.Features.Auth.Commands.RefreshSession;
 
-public sealed class RefreshSessionCommandHandler(IApplicationDbContext dbContext, SessionIssuer sessions, TimeProvider clock)
+public sealed class RefreshSessionCommandHandler(
+    IApplicationDbContext dbContext,
+    SessionIssuer sessions,
+    TimeProvider clock,
+    IOptions<AuthSessionOptions> options)
     : IRequestHandler<RefreshSessionCommand, Result<IssuedSession>>
 {
+    private const string Rotated = "rotated";
+
     public async Task<Result<IssuedSession>> Handle(RefreshSessionCommand request, CancellationToken cancellationToken)
     {
         if (string.IsNullOrWhiteSpace(request.RefreshToken))
@@ -24,16 +31,16 @@ public sealed class RefreshSessionCommandHandler(IApplicationDbContext dbContext
         }
 
         var now = clock.GetUtcNow();
-
-        // A token that was already exchanged is being replayed: someone holds a copy. End the whole sign-in.
-        if (token.WasRotated)
+        var replayed = token.WasRotated;
+        if (replayed && !await IsLostResponseAsync(token, now, cancellationToken))
         {
+            // A token that was exchanged a while ago is back: someone holds a copy. End the whole sign-in.
             await RevokeFamilyAsync(token.FamilyId, "reuse_detected", cancellationToken);
             await dbContext.SaveChangesAsync(cancellationToken);
             return AuthErrors.InvalidRefreshToken;
         }
 
-        if (!token.IsActive(now))
+        if (!replayed && !token.IsActive(now))
         {
             return AuthErrors.InvalidRefreshToken;
         }
@@ -48,10 +55,37 @@ public sealed class RefreshSessionCommandHandler(IApplicationDbContext dbContext
             return AuthErrors.InvalidRefreshToken;
         }
 
+        if (replayed)
+        {
+            // The replacement the browser never received is retired, and this request gets a new one.
+            await RevokeFamilyAsync(token.FamilyId, "superseded", cancellationToken);
+        }
+
         var result = sessions.Issue(user, token.FamilyId);
-        token.Revoke(now, "rotated", result.RefreshTokenId);
+        if (!replayed)
+        {
+            token.Revoke(now, Rotated, result.RefreshTokenId);
+        }
+
         await dbContext.SaveChangesAsync(cancellationToken);
         return result;
+    }
+
+    /// <summary>
+    /// True when the token was rotated moments ago and its family is still signed in: the response carrying the new
+    /// cookie was lost (a reload mid-refresh), not stolen.
+    /// </summary>
+    private async Task<bool> IsLostResponseAsync(Domain.Identity.RefreshToken token, DateTimeOffset now, CancellationToken cancellationToken)
+    {
+        var grace = TimeSpan.FromSeconds(options.Value.RefreshReuseGraceSeconds);
+        if (grace <= TimeSpan.Zero || token.RevocationReason != Rotated || token.RevokedAt < now - grace)
+        {
+            return false;
+        }
+
+        return await dbContext.RefreshTokens.AnyAsync(
+            candidate => candidate.FamilyId == token.FamilyId && candidate.RevokedAt == null && candidate.ExpiresAt > now,
+            cancellationToken);
     }
 
     private async Task RevokeFamilyAsync(Guid familyId, string reason, CancellationToken cancellationToken)
