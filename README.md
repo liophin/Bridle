@@ -10,7 +10,9 @@ Bridle is a production-ready .NET 10 + React starter designed for coding agents 
 code is laid out so an agent can follow its patterns, the rules are written down where agents read them, and
 hooks stop the mistakes agents tend to make.
 
-![Signing in, writing a note and searching in the Bridle admin panel](docs/assets/demo.gif)
+![A /feature run in a project generated from the template: plan, files, migration, passing tests](docs/assets/feature.gif)
+
+<sub>`/feature products with a name, price and stock` in a fresh `dotnet new bridle -n Shop` project: a real session, sped up.</sub>
 
 ## Why it is AI-ready
 
@@ -30,6 +32,10 @@ accident. Bridle gives them both:
   CI fails when the two drift.
 - **Commands for the routine:** `/feature`, `/migration`, `/review`, `/commit`, `/test`, and `/remove-notes`
   once your first feature can take over as the example.
+
+## The admin panel
+
+![Signing in, writing a note and searching in the Bridle admin panel](docs/assets/demo.gif)
 
 ## Up and running in 60 seconds
 
