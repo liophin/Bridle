@@ -18,7 +18,8 @@ max_line_length = 140
 # Layout
 csharp_style_namespace_declarations = file_scoped:warning
 csharp_using_directive_placement = outside_namespace:warning
-dotnet_sort_system_directives_first = true
+# Using order is not enforced: a project generated from the template renames the root namespace, which moves its
+# usings past Microsoft.* alphabetically and would fail the format check on every file.
 csharp_new_line_before_open_brace = all
 csharp_prefer_braces = true:warning
 

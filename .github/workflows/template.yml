@@ -34,11 +34,12 @@ jobs:
           dotnet pack templates/Bridle.Templates.csproj -o artifacts
           dotnet new install artifacts/Bridle.Templates.*.nupkg
 
+      # A name that sorts after Microsoft.* alphabetically, so ordering-sensitive checks are exercised.
       - name: Generate
-        run: dotnet new bridle -n Demo -o "$RUNNER_TEMP/Demo"
+        run: dotnet new bridle -n Shop -o "$RUNNER_TEMP/Shop"
 
       - name: Nothing is left with the template's name
-        working-directory: ${{ runner.temp }}/Demo
+        working-directory: ${{ runner.temp }}/Shop
         run: |
           if grep -rIl 'Bridle\|bridle\|BRIDLE' . || find . -iname '*bridle*' | grep .; then
             echo "::error::The generated project still contains the template name."
@@ -46,16 +47,16 @@ jobs:
           fi
 
       - name: Build and test the generated API
-        working-directory: ${{ runner.temp }}/Demo
+        working-directory: ${{ runner.temp }}/Shop
         env:
-          DEMO_TEST_REQUIRE_DATABASE: 'true'
+          SHOP_TEST_REQUIRE_DATABASE: 'true'
         run: |
-          dotnet build apps/api/Demo.slnx
-          dotnet test --solution apps/api/Demo.slnx --no-build
-          dotnet format apps/api/Demo.slnx --verify-no-changes
+          dotnet build apps/api/Shop.slnx
+          dotnet test --solution apps/api/Shop.slnx --no-build
+          dotnet format apps/api/Shop.slnx --verify-no-changes
 
       - name: Check the generated web workspace
-        working-directory: ${{ runner.temp }}/Demo
+        working-directory: ${{ runner.temp }}/Shop
         run: |
           pnpm install --frozen-lockfile
           pnpm check
