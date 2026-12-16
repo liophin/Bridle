@@ -21,7 +21,7 @@
   "devDependencies": {
     "@bridle/config": "workspace:*",
     "@types/react": "^19.3.3",
-    "eslint": "^10.16.0",
+    "eslint": "^10.17.0",
     "jsdom": "^29.1.1",
     "openapi-typescript": "^7.13.0",
     "react": "^19.3.1",
