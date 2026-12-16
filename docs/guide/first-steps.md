@@ -43,7 +43,7 @@ than one API instance.
 ### Housekeeping workflows
 
 - `.github/workflows/cleanup.yml` deletes pull request caches and old images. Safe to delete.
-- `.github/dependabot.yml` opens dependency updates weekly. Safe to delete, but then update the SHA-pinned actions
+- `.github/dependabot.yml` opens dependency updates monthly. Safe to delete, but then update the SHA-pinned actions
   and packages by hand.
 - Keep `.github/workflows/security.yml` (secret scanning).
 

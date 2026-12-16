@@ -53,7 +53,7 @@ internet access. .NET, Node and pnpm are installed by the workflow steps on each
 
 ## Dependabot
 
-`.github/dependabot.yml` checks NuGet, npm, the actions and the Docker base images weekly and opens one pull
+`.github/dependabot.yml` checks NuGet, npm, the actions and the Docker base images monthly and opens one pull
 request (and one branch) per update group. Each pull request runs `ci`.
 
 - Major versions (.NET 11, the next Node, a new base image line) are ignored, so it stays on the current LTS

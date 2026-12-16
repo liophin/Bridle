@@ -1,12 +1,12 @@
 version: 2
 
 # Minor and patch updates only. Major versions (a new .NET, Node or base image line) are upgrades to plan, not
-# weekly chores; remove an ecosystem's `version-update:semver-major` rule to have them proposed again.
+# routine chores; remove an ecosystem's `version-update:semver-major` rule to have them proposed again.
 updates:
   - package-ecosystem: nuget
     directory: /apps/api
     schedule:
-      interval: weekly
+      interval: monthly
     groups:
       nuget-minor:
         update-types: [minor, patch]
@@ -20,7 +20,7 @@ updates:
   - package-ecosystem: npm
     directory: /
     schedule:
-      interval: weekly
+      interval: monthly
     groups:
       npm-minor:
         update-types: [minor, patch]
@@ -31,7 +31,7 @@ updates:
   - package-ecosystem: github-actions
     directory: /
     schedule:
-      interval: weekly
+      interval: monthly
     groups:
       actions:
         patterns: ['*']
@@ -42,7 +42,7 @@ updates:
   - package-ecosystem: docker
     directory: /deploy
     schedule:
-      interval: weekly
+      interval: monthly
     ignore:
       - dependency-name: '*'
         update-types: ['version-update:semver-major']
