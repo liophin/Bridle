@@ -15,7 +15,7 @@ public sealed class ValidationBehavior<TRequest, TResponse>(IEnumerable<IValidat
         var all = validators.ToList();
         if (all.Count == 0)
         {
-            return await next();
+            return await next(cancellationToken);
         }
 
         var context = new ValidationContext<TRequest>(request);
@@ -33,7 +33,7 @@ public sealed class ValidationBehavior<TRequest, TResponse>(IEnumerable<IValidat
             throw new RequestValidationException(errors);
         }
 
-        return await next();
+        return await next(cancellationToken);
     }
 
     private static string ToCamelCase(string propertyName) =>

@@ -23,7 +23,7 @@ public sealed class ValidationBehaviorTests
     {
         var behavior = new ValidationBehavior<Probe, string>([new ProbeValidator()]);
 
-        var response = await behavior.Handle(new Probe("ok", 3), () => Task.FromResult("handled"), CancellationToken.None);
+        var response = await behavior.Handle(new Probe("ok", 3), _ => Task.FromResult("handled"), CancellationToken.None);
 
         response.ShouldBe("handled");
     }
@@ -35,7 +35,7 @@ public sealed class ValidationBehaviorTests
         var reached = false;
 
         var exception = await Should.ThrowAsync<RequestValidationException>(() =>
-            behavior.Handle(new Probe("far too long", 99), () =>
+            behavior.Handle(new Probe("far too long", 99), _ =>
             {
                 reached = true;
                 return Task.FromResult("handled");
@@ -52,7 +52,7 @@ public sealed class ValidationBehaviorTests
     {
         var behavior = new ValidationBehavior<Probe, string>([]);
 
-        var response = await behavior.Handle(new Probe(string.Empty, 0), () => Task.FromResult("handled"), CancellationToken.None);
+        var response = await behavior.Handle(new Probe(string.Empty, 0), _ => Task.FromResult("handled"), CancellationToken.None);
 
         response.ShouldBe("handled");
     }

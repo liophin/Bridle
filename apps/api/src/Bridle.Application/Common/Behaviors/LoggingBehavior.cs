@@ -20,7 +20,7 @@ public sealed partial class LoggingBehavior<TRequest, TResponse>(ILogger<Logging
         ArgumentNullException.ThrowIfNull(next);
         var name = typeof(TRequest).Name;
         var started = Stopwatch.GetTimestamp();
-        var response = await next();
+        var response = await next(cancellationToken);
         var elapsed = Stopwatch.GetElapsedTime(started);
 
         if (FailureCode(response) is { } code)
