@@ -7,7 +7,7 @@
 
   <ItemGroup Label="Application">
     <!-- Pinned to 12.x on purpose: the last Apache-2.0 line. MediatR 13+ is commercially licensed. -->
-    <PackageVersion Include="MediatR" Version="12.4.1" />
+    <PackageVersion Include="MediatR" Version="12.5.0" />
     <PackageVersion Include="FluentValidation.DependencyInjectionExtensions" Version="12.2.0" />
   </ItemGroup>
 
@@ -37,7 +37,7 @@
     <PackageVersion Include="Microsoft.Extensions.Options.DataAnnotations" Version="10.0.16" />
     <PackageVersion Include="AspNetCore.HealthChecks.NpgSql" Version="9.0.0" />
     <PackageVersion Include="AspNetCore.HealthChecks.Redis" Version="9.0.0" />
-    <PackageVersion Include="Scalar.AspNetCore" Version="3.4.4" />
+    <PackageVersion Include="Scalar.AspNetCore" Version="3.5.2" />
     <PackageVersion Include="Microsoft.IdentityModel.JsonWebTokens" Version="8.25.0" />
   </ItemGroup>
 
